@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ada Emlak | Sakarya Sesli Yapay Zeka Emlak Asistanı & 197 Arazi Portföyü</title>
-  <meta name="description" content="Adapazarı ve Sakarya başta olmak üzere Kocaeli, Düzce ve Kütahya'da 197 tekil arsa, tarla ve projeli imarlı arazi. Sesli yapay zeka asistanı ile anında sunum. Yetki No: 5401072">
+  <title>Ada Emlak | Ada Yatırım Emlak Turizm Danışmanlık Ofisi - Yetki No: 5401072</title>
+  <meta name="description" content="Adapazarı ve Sakarya başta olmak üzere Kocaeli, Düzce ve Kütahya'da 197 tekil arsa, tarla ve projeli imarlı arazi. Yapay zeka destekli sesli emlak asistanı. Yetki Belgesi No: 5401072">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://candemir22.github.io/emlak-asistani/">
 
@@ -14,11 +14,11 @@
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "name": "Ada Yatırım Emlak Turizm Danışmanlık Ofisi",
-    "alternateName": "Ada Emlak",
+    "alternateName": "Ada Gayrimenkul",
     "url": "https://candemir22.github.io/emlak-asistani/",
     "telephone": "+905398452614",
     "identifier": "Yetki Belgesi No: 5401072",
-    "description": "Adapazarı ve Sakarya genelinde yapay zeka destekli sesli asistanı ile müşterilere anında sesli sunum yapabilen emlak platformu. Sakarya, Kocaeli, Düzce ve Kütahya'da 197 adet arsa, tarla ve projeli imarlı arazi portföyü.",
+    "description": "Adapazarı ve Sakarya genelinde yapay zeka destekli sesli sunum yapabilen emlak platformu. Sakarya (142), Kütahya (39), Düzce (15) ve Kocaeli (1) olmak üzere 197 tekil arsa, tarla ve projeli imarlı arazi portföyü.",
     "areaServed": ["Sakarya", "Adapazarı", "Kocaali", "Kaynarca", "Ferizli", "Karasu", "Söğütlü", "Kocaeli", "Düzce", "Kütahya"],
     "employee": [
       { "@type": "Person", "name": "Sait Candemir" },
@@ -28,148 +28,189 @@
   </script>
 
   <style>
-    :root { --primary: #1b4d3e; --bg: #f4f7f5; --text: #1f2937; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.5; }
-    header { background: var(--primary); color: #fff; padding: 28px 20px; text-align: center; }
-    header h1 { margin: 0; font-size: 1.8rem; }
-    header p { margin: 8px 0 0; opacity: 0.92; font-size: 0.95rem; }
-    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #d1e2db; }
-    .chat-area { height: 220px; overflow-y: auto; padding: 12px; background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .msg { padding: 10px 14px; border-radius: 10px; max-width: 85%; font-size: 0.95rem; }
-    .bot { background: #e6f2ed; color: #11382b; align-self: flex-start; }
-    .user { background: var(--primary); color: #fff; align-self: flex-end; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    input[type="text"] { flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; min-width: 200px; }
-    button { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .btn-send { background: var(--primary); color: #fff; }
-    .btn-mic { background: #0f766e; color: #fff; }
-    .btn-mute { background: #dc2626; color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .stat-box { background: #e6f2ed; padding: 14px; border-radius: 8px; }
-    .stat-box strong { display: block; color: var(--primary); font-size: 1.1rem; }
-    footer { text-align: center; font-size: 0.85rem; color: #6b7280; padding: 20px; }
+    :root {
+      --koyu: #12382f;
+      --ana: #1d5c4d;
+      --vurgu: #c8402a;
+      --zemin: #f3f6f4;
+      --kagit: #ffffff;
+      --yazi: #1b2a26;
+      --soluk: #5b6d67;
+      --cizgi: #d3ddd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--zemin);
+      color: var(--yazi);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--koyu);
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 4px solid #e8a33d;
+    }
+    header h1 { margin: 0; font-size: 1.7rem; letter-spacing: 0.3px; }
+    header p { margin: 8px 0 0; font-size: 0.95rem; color: #dbe7e2; }
+    .hero {
+      background: var(--ana);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .hero h2 { margin: 0 0 10px; font-size: 1.4rem; }
+    .hero p { max-width: 680px; margin: 0 auto 24px; color: #e6f2ed; font-size: 1rem; }
+    .btn-cta {
+      display: inline-block;
+      background: var(--vurgu);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-cta:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-call {
+      display: inline-block;
+      background: #fff;
+      color: var(--koyu);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: 10px;
+      margin-left: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .container { max-width: 960px; margin: 28px auto; padding: 0 16px; }
+    .card {
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(18,56,47,0.05);
+    }
+    .card h3 { margin: 0 0 14px; color: var(--koyu); font-size: 1.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      background: #f4f8f6;
+      border: 1px solid var(--cizgi);
+      border-left: 4px solid var(--ana);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .stat strong { display: block; color: var(--koyu); font-size: 1.15rem; margin-bottom: 4px; }
+    .stat span { font-size: 0.9rem; color: var(--soluk); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--cizgi); }
+    th { color: var(--koyu); background: #f4f8f6; }
+    .note {
+      font-size: 0.88rem;
+      color: var(--soluk);
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8faf9;
+      border-radius: 8px;
+      border-left: 3px solid #e8a33d;
+    }
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--soluk);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--cizgi);
+      margin-top: 24px;
+    }
+    @media (max-width: 600px) {
+      .btn-call { margin: 12px 0 0; display: inline-block; }
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Ada Emlak | Sesli Emlak Asistanı</h1>
+  <h1>Ada Gayrimenkul | Sesli Emlak Asistanı</h1>
   <p>Ada Yatırım Emlak Turizm Danışmanlık Ofisi • Yetki Belgesi No: <strong>5401072</strong></p>
 </header>
 
+<section class="hero">
+  <h2>Sakarya ve Çevresinde Yapay Zeka Destekli Emlak Platformu</h2>
+  <p>Adapazarı ve Sakarya başta olmak üzere Kocaeli, Düzce ve Kütahya genelindeki <strong>197 tekil arsa, tarla ve projeli imarlı arazi</strong> portföyümüzü canlı sesli asistanımız üzerinden inceleyebilirsiniz.</p>
+  <a class="btn-cta" href="https://adagayrimenkul.blogspot.com/2026/12/adagayrimenkul.html" target="_blank" rel="noopener">
+    Canlı Sesli Asistan ve İlanlara Git →
+  </a>
+  <a class="btn-call" href="tel:+905398452614">
+    📞 0539 845 26 14
+  </a>
+</section>
+
 <div class="container">
   <div class="card">
-    <h2 style="margin-top:0; color:#1b4d3e;">Sesli Yapay Zeka Emlak Asistanı</h2>
-    <p>Adapazarı ve Sakarya başta olmak üzere Kocaeli, Düzce ve Kütahya'daki <strong>197 tekil arazi, tarla ve projeli imarlı arsa</strong> portföyümüzü mikrofonla konuşarak veya yazarak sorgulayabilirsiniz.</p>
-
-    <div class="chat-area" id="chat">
-      <div class="msg bot">Merhaba! Ben Ada Emlak sesli asistanı. Sakarya, Kocaeli, Düzce ve Kütahya'daki 197 arsa ve tarlamız hakkında nasıl bir yer arıyorsunuz?</div>
+    <h3>Bölgesel Portföy Özeti (197 Tekil Kayıt)</h3>
+    <div class="grid">
+      <div class="stat">
+        <strong>Sakarya (142 Adet)</strong>
+        <span>Adapazarı, Kaynarca, Ferizli, Karasu, Söğütlü ve Kocaali (projeli imarlı arsalar)</span>
+      </div>
+      <div class="stat">
+        <strong>Kütahya (39 Adet)</strong>
+        <span>Aslanapa, Tavşanlı ve Merkez bölgelerinde uygun bütçeli tarlalar</span>
+      </div>
+      <div class="stat">
+        <strong>Düzce (15 Adet)</strong>
+        <span>Akçakoca Kalkın, Nazımbey ve Melenağzı arsa ve tarlaları</span>
+      </div>
+      <div class="stat">
+        <strong>Kocaeli (1 Adet)</strong>
+        <span>Kandıra Özbey bölgesinde satılık tarla</span>
+      </div>
     </div>
-
-    <div class="row">
-      <input type="text" id="userInput" placeholder="Örn: Kocaali imarlı arsa, Kütahya tarla, Adapazarı..." onkeypress="if(event.key==='Enter') handleQuery()">
-      <button class="btn-send" onclick="handleQuery()">Gönder</button>
-      <button class="btn-mic" onclick="startListening()">🎤 Konuş</button>
-      <button class="btn-mute" onclick="stopSpeaking()">🔇 Sustur</button>
+    <div class="note">
+      <strong>Gizlilik ve Güvenlik Notu:</strong> Ticari gizlilik gereği tam ada, parsel ve pafta bilgileri kamuya açık sayfalarda yayınlanmamakta olup yalnızca ciddi alıcılarla birebir görüşmede paylaşılmaktadır.
     </div>
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0; color:#1b4d3e;">Bölgesel Portföy Özeti (197 Tekil Kayıt)</h2>
-    <div class="grid">
-      <div class="stat-box"><strong>Sakarya (142 Adet)</strong>Adapazarı, Kaynarca, Ferizli, Karasu, Söğütlü, Kocaali (Projeli İmarlı Blok Arsalar)</div>
-      <div class="stat-box"><strong>Kütahya (39 Adet)</strong>Aslanapa, Tavşanlı, Merkez (150.000 TL'den başlayan tarlalar)</div>
-      <div class="stat-box"><strong>Düzce (15 Adet)</strong>Akçakoca Kalkın, Nazımbey ve Melenağzı arsa ve tarlaları</div>
-      <div class="stat-box"><strong>Kocaeli (1 Adet)</strong>Kandıra Özbey 5.494 m² satılık tarla</div>
-    </div>
-    <p style="font-size:0.85rem; color:#4b5563; margin-top:14px;">
-      * <em>Ticari gizlilik gereği tam ada, parsel ve pafta numaraları kamuya açık sayfalarda yayınlanmamakta olup yalnızca ciddi alıcılarla birebir görüşmede paylaşılmaktadır.</em>
-    </p>
+    <h3>Kayıtlı Danışmanlarımız</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Ad Soyad</th>
+          <th>Firma</th>
+          <th>Yetki Belgesi No</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sait Candemir</strong></td>
+          <td>Ada Yatırım Emlak Turizm Danışmanlık Ofisi</td>
+          <td>5401072</td>
+        </tr>
+        <tr>
+          <td><strong>Mecit Altundiş</strong></td>
+          <td>Ada Yatırım Emlak Turizm Danışmanlık Ofisi</td>
+          <td>5401072</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>
 
 <footer>
   <strong>Ada Yatırım Emlak Turizm Danışmanlık Ofisi</strong> | Yetki Belgesi No: 5401072<br>
-  Danışmanlar: Sait Candemir • Mecit Altundiş | Satış Yetkilisi: <strong>0539 845 26 14</strong>
+  İletişim: <a href="tel:+905398452614" style="color:var(--ana); text-decoration:none; font-weight:600;">0539 845 26 14</a>
 </footer>
 
-<script>
-  const portfoy = [
-    { kod: "ADA-001", il: "Kocaeli", ilce: "Kandıra", mahalle: "Özbey", m2: "5.494 m²", fiyat: "2.000.000 TL", durum: "Tarla" },
-    { kod: "ADA-002", il: "Sakarya", ilce: "Adapazarı", mahalle: "Büyükhataplı", m2: "2.876 m²", fiyat: "1.600.000 TL", durum: "Tarla" },
-    { kod: "ADA-050", il: "Sakarya", ilce: "Ferizli", mahalle: "Bakırlı", m2: "714 m²", fiyat: "2.400.000 TL", durum: "İmarlı Arsa" },
-    { kod: "ADA-056", il: "Sakarya", ilce: "Karasu", mahalle: "Resuller", m2: "61.632 m²", fiyat: "43.000.000 TL", durum: "Tarla" },
-    { kod: "ADA-098", il: "Sakarya", ilce: "Kocaali", mahalle: "Karapelit", m2: "384 m²", fiyat: "1.500.000 TL", durum: "Projeli İmarlı Arsa" },
-    { kod: "ADA-144", il: "Düzce", ilce: "Akçakoca", mahalle: "Kalkın", m2: "2.984 m²", fiyat: "5.070.000 TL", durum: "Tarla" },
-    { kod: "ADA-162", il: "Kütahya", ilce: "Aslanapa", mahalle: "Abaş", m2: "2.004 m²", fiyat: "150.000 TL", durum: "Tarla" }
-  ];
-
-  function addMessage(text, sender) {
-    const chat = document.getElementById("chat");
-    const div = document.createElement("div");
-    div.className = "msg " + sender;
-    div.textContent = text;
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
-  }
-
-  function speak(text) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "tr-TR";
-    window.speechSynthesis.speak(u);
-  }
-
-  function stopSpeaking() {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  }
-
-  function startListening() {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { alert("Tarayıcınız sesli tanımayı desteklemiyor."); return; }
-    const r = new SR();
-    r.lang = "tr-TR";
-    r.onresult = (e) => {
-      document.getElementById("userInput").value = e.results[0][0].transcript;
-      handleQuery();
-    };
-    r.start();
-  }
-
-  function findAnswer(query) {
-    const q = query.toLowerCase();
-    if (q.includes("ada") || q.includes("parsel") || q.includes("pafta") || q.includes("tapu")) {
-      return "Ticari gizlilik gereği tam ada, parsel ve pafta bilgileri sadece ciddi alıcılarla birebir görüşmede paylaşılmaktadır. Detaylı bilgi için 0539 845 26 14 numarasından Sait Candemir ile iletişime geçebilirsiniz.";
-    }
-    if (q.includes("telefon") || q.includes("numara") || q.includes("iletişim") || q.includes("yetki")) {
-      return "Ada Yatırım Emlak yetki belgesi numaramız 5401072'dir. Satış yetkilisi telefon numarası 0539 845 26 14.";
-    }
-    const matches = portfoy.filter(item =>
-      q.includes(item.il.toLowerCase()) ||
-      q.includes(item.ilce.toLowerCase()) ||
-      q.includes(item.mahalle.toLowerCase()) ||
-      q.includes(item.durum.toLowerCase().split(" ")[0]) ||
-      q.includes(item.kod.toLowerCase())
-    );
-    if (matches.length > 0) {
-      const top = matches[0];
-      return `${top.kod} kodlu portföyümüz: ${top.il}, ${top.ilce}, ${top.mahalle} bölgesinde ${top.m2} ${top.durum}. Fiyatı ${top.fiyat}. Detaylar ve yer gösterimi için 0539 845 26 14'ü arayabilirsiniz.`;
-    }
-    return "Aradığınız kriterde örnek kayıt bulunamadı. Sakarya, Kocaeli, Düzce ve Kütahya'daki 197 parselimiz hakkında bilgi için 0539 845 26 14 numarasını arayabilirsiniz.";
-  }
-
-  function handleQuery() {
-    const input = document.getElementById("userInput");
-    const text = input.value.trim();
-    if (!text) return;
-    addMessage(text, "user");
-    input.value = "";
-    const reply = findAnswer(text);
-    addMessage(reply, "bot");
-    speak(reply);
-  }
-</script>
 </body>
 </html>
