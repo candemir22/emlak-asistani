@@ -7,7 +7,7 @@
 - **Yetki Belgesi No:** 5401072
 - **Danışmanlar:** Sait Candemir, Mecit Altundiş
 - **İletişim / Satış Yetkilisi:** 0539 845 26 14
-- **Web / Blog:** https://candemir22.github.io/emlak-asistani/
+- **Web:** https://ada.emlakmenkul.com/
 
 ## Öne Çıkan Özellikler
 - **Sesli Emlak Asistanı:** Müşteriler mikrofonla veya yazarak arazi, arsa ve tarla portföyünü sorgulayabilir, anında sesli sunum alabilir.

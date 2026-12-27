@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://candemir22.github.io/emlak-asistani/sitemap.xml
+Sitemap: https://ada.emlakmenkul.com/sitemap.xml
