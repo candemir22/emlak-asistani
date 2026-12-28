@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ada.emlakmenkul.com/sitemap.xml
+Sitemap: https://emlakmenkul.com/sitemap.xml
