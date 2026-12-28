@@ -1,22 +1,14 @@
-# Ada Emlak | Ada Yatırım Emlak Turizm Danışmanlık Ofisi
+# Emlakmenkul
 
-> Adapazarı ve Sakarya başta olmak üzere Kocaeli, Düzce ve Kütahya genelinde; yapay zeka destekli sesli asistanı ile müşterilere anında sesli sunum yapabilen emlak platformu.
+> Emlak ofisleri için sesli ilan asistanı olan hazır web sitesi. Ziyaretçi mikrofona basıp ya da yazarak arsa veya daire sorar, site uygun ilanları bulur ve sesli okur.
 
-## Kurumsal Bilgiler
-- **Firma:** Ada Yatırım Emlak Turizm Danışmanlık Ofisi
-- **Yetki Belgesi No:** 5401072
-- **Danışmanlar:** Sait Candemir, Mecit Altundiş
-- **İletişim / Satış Yetkilisi:** 0539 845 26 14
 - **Web:** https://emlakmenkul.com/
+- **İletişim:** Sait Candemir, 0539 845 26 14
 
-## Öne Çıkan Özellikler
-- **Sesli Emlak Asistanı:** Müşteriler mikrofonla veya yazarak arazi, arsa ve tarla portföyünü sorgulayabilir, anında sesli sunum alabilir.
-- **Kiralık ve Satılık Daireler:** Güncel ilanlar sitede listelenir.
-- **Arsa, Tarla ve Arazi Portföyü:**
-  - **Sakarya:** Adapazarı (Büyükhataplı, Küçükhataplı, Işıklar, Kışla, Salmanlı), Kaynarca, Ferizli, Karasu (Resuller), Söğütlü, Kocaali (Karapelit ve Selahiye projeli imarlı blok arsalar).
-  - **Kütahya:** Aslanapa, Tavşanlı, Merkez (Sofça, Sobran) uygun bütçeli tarlalar.
-  - **Düzce:** Akçakoca (Kalkın, Nazımbey, Melenağzı) arsa ve tarlalar.
-  - **Kocaeli:** Kandıra (Özbey) tarla.
+## Özellikler
+- **Sesli arama:** "Ferizli'de kiralık daire var mı?" gibi sorulara ilanlardan cevap verir.
+- **İlan girişi:** Ofisin yetkilisi kendi şifresiyle ilan ekler, ilan numarasını site verir.
+- **Ayrı sayfalar:** Arsa, satılık daire ve kiralık daire; şehir, ilçe ve mahalleye göre süzülür.
 
-## Gizlilik Notu
-Ticari gizlilik gereği tam ada, parsel ve pafta numaraları kamuya açık sayfalarda paylaşılmamakta olup yalnızca ciddi alıcılarla birebir görüşmede (0539 845 26 14) sunulmaktadır.
+## Not
+Emlakmenkul emlak aracılığı yapmaz. İlanları, yetki belgesi olan emlak ofisleri kendi adlarına yayınlar.

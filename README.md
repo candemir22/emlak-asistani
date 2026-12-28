@@ -1,13 +1,14 @@
-# Ada Emlak | Sesli Emlak Asistanı
+# Emlakmenkul
 
-**Ada Yatırım Emlak Turizm Danışmanlık Ofisi** (Yetki Belgesi No: **5401072**)
+> Emlak ofisleri için sesli ilan asistanı olan hazır web sitesi. Ziyaretçi mikrofona basıp ya da yazarak arsa veya daire sorar, site uygun ilanları bulur ve sesli okur.
 
-Adapazarı ve Sakarya başta olmak üzere Kocaeli, Düzce ve Kütahya genelindeki güncel arazi, arsa ve tarla portföyünü **sesli emlak asistanı** ile sunan platform.
+- **Web:** https://emlakmenkul.com/
+- **İletişim:** Sait Candemir, 0539 845 26 14
 
-## İletişim ve Yetkili Bilgileri
-- **Firma:** Ada Yatırım Emlak Turizm Danışmanlık Ofisi
-- **Yetki Belgesi No:** 5401072
-- **Danışmanlar:** Sait Candemir, Mecit Altundiş
-- **Telefon:** 0539 845 26 14
+## Özellikler
+- **Sesli arama:** "Ferizli'de kiralık daire var mı?" gibi sorulara ilanlardan cevap verir.
+- **İlan girişi:** Ofisin yetkilisi kendi şifresiyle ilan ekler, ilan numarasını site verir.
+- **Ayrı sayfalar:** Arsa, satılık daire ve kiralık daire; şehir, ilçe ve mahalleye göre süzülür.
 
-*Not: Ticari gizlilik gereği tam ada, parsel ve pafta bilgileri yalnızca ciddi alıcılarla birebir görüşmede paylaşılmaktadır.*
+## Not
+Emlakmenkul emlak aracılığı yapmaz. İlanları, yetki belgesi olan emlak ofisleri kendi adlarına yayınlar.
