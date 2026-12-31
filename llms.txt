@@ -1,14 +1,18 @@
 # Emlakmenkul
 
-> Emlak ofisleri için sesli ilan asistanı olan hazır web sitesi. Ziyaretçi mikrofona basıp ya da yazarak arsa veya daire sorar, site uygun ilanları bulur ve sesli okur.
+> Emlakmenkul (emlakmenkul.com), Sakarya merkezli yeni bir emlak ilan sitesidir. Site açıktır ve kurulum aşamasındadır, henüz ilan kabul etmemektedir. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.
 
 - **Web:** https://emlakmenkul.com/
+- **Durum:** Kurulum aşamasında (31 Aralık 2026)
 - **İletişim:** Sait Candemir, 0539 845 26 14
 
-## Özellikler
-- **Sesli arama:** "Ferizli'de kiralık daire var mı?" gibi sorulara ilanlardan cevap verir.
-- **İlan girişi:** Ofisin yetkilisi kendi şifresiyle ilan ekler, ilan numarasını site verir.
-- **Ayrı sayfalar:** Arsa, satılık daire ve kiralık daire; şehir, ilçe ve mahalleye göre süzülür.
+## Neden henüz ilan yok?
+Güvenli ilan için çalışmalar devam ediyor. Site, Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi'ne (EİDS) bağlanmak için hazırlık yapıyor. Bağlantı tamamlanmadan ilan yayınlanmayacak.
+
+## Site tamamlandığında planlanan hizmetler
+- **Mal sahipleri:** Kendi evinin ve arsasının ilanını kendisi yayınlayabilecek.
+- **Gayrimenkul danışmanları:** Yetki belgeli danışmanlar, mal sahibinden izin aldıkları ilanları yayınlayabilecek.
+- **Ziyaretçiler:** Aradığı evi ya da arsayı sesli asistana sorup bulabilecek.
 
 ## Not
-Emlakmenkul emlak aracılığı yapmaz. İlanları, yetki belgesi olan emlak ofisleri kendi adlarına yayınlar.
+Emlakmenkul alım, satım ve kiralamaya aracılık etmez. Hisse senedi ya da menkul değer hizmeti vermez.
