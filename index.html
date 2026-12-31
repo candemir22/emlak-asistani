@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<!-- EMLAKMENKUL - index.html - v9 (28.12.2026 firma bilgileri cikti) : tanitim yazisi (Google ve yapay zeka okur) + siteyi acan satir -->
+<!-- EMLAKMENKUL - index.html - v12 (31.12.2026)
+     NE ISE YARAR : tanitim yazisi (Google ve yapay zeka okur) + siteyi acan satir + en ustteki turuncu serit
+     v12 : "kurulum asamasinda, henuz ilan kabul etmiyoruz" seridi; yazilar mal sahiplerine gore yenilendi
+     SERIDI KALDIRMAK ICIN : "SERIT BASI" ile "SERIT SONU" arasini sil (iki yerde var) -->
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emlakmenkul | Emlak Ofisleri İçin Sesli İlan Asistanı</title>
-  <meta name="description" content="Ziyaretçi mikrofona basar, aradığı arsayı ya da daireyi sorar; site ilanları bulup sesli okur. Emlak ofisleri için hazır site. Bilgi: 0539 845 26 14.">
+  <title>Emlakmenkul | Sakarya Emlak İlan Sitesi, Kurulum Aşamasında</title>
+  <meta name="description" content="Emlakmenkul kurulum aşamasındadır, henüz ilan kabul etmiyoruz. Tamamlandığında mal sahipleri ve yetki belgeli gayrimenkul danışmanları ilanlarını burada yayınlayabilecek.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://emlakmenkul.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,8 +17,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Emlakmenkul">
-  <meta property="og:title" content="Emlakmenkul | Emlak Ofisleri İçin Sesli İlan Asistanı">
-  <meta property="og:description" content="Ziyaretçi mikrofona basar, aradığı arsayı ya da daireyi sorar; site ilanları bulup sesli okur. Emlak ofisleri için hazır site. Bilgi: 0539 845 26 14.">
+  <meta property="og:title" content="Emlakmenkul | Sakarya Emlak İlan Sitesi, Kurulum Aşamasında">
+  <meta property="og:description" content="Emlakmenkul kurulum aşamasındadır, henüz ilan kabul etmiyoruz. Tamamlandığında mal sahipleri ve yetki belgeli gayrimenkul danışmanları ilanlarını burada yayınlayabilecek.">
   <meta property="og:url" content="https://emlakmenkul.com/">
   <meta property="og:image" content="https://emlakmenkul.com/paylas.png">
   <meta property="og:image:width" content="1200">
@@ -37,11 +40,11 @@
     {
       "@type": "Service",
       "@id": "https://emlakmenkul.com/#hizmet",
-      "name": "Sesli ilan asistanlı emlak sitesi",
-      "serviceType": "Emlak ofisleri için web sitesi ve sesli asistan",
-      "description": "Ziyaretçi mikrofona basar, aradığı arsayı ya da daireyi sorar; site ilanları bulup sesli okur. Emlak ofisleri için hazır site. Bilgi: 0539 845 26 14.",
+      "name": "Emlak ilan sitesi (kurulum aşamasında)",
+      "serviceType": "Emlak ilan sitesi",
+      "description": "Emlakmenkul kurulum aşamasındadır, henüz ilan kabul etmiyoruz. Tamamlandığında mal sahipleri ve yetki belgeli gayrimenkul danışmanları ilanlarını burada yayınlayabilecek.",
       "url": "https://emlakmenkul.com/",
-      "areaServed": "Türkiye",
+      "areaServed": "Sakarya, Türkiye",
       "provider": { "@type": "Person", "name": "Sait Candemir", "telephone": "+905398452614" }
     }
   ]
@@ -140,49 +143,60 @@
       margin-top: 24px;
     }
   </style>
+
+  <!-- SERIT BASI (1) -->
+  <style>
+    :root { --serit: 46px; }
+    #adaSerit { position: fixed; top: 0; left: 0; right: 0; height: var(--serit); z-index: 2147483100; display: flex; align-items: center; justify-content: center;
+      padding: 0 14px; background: #e8a33d; color: #12382f; border-bottom: 2px solid #111; font: 700 18px/1.3 "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+    body { padding-top: var(--serit); }
+    #ada { top: var(--serit) !important; }
+    @media (max-width: 720px) { :root { --serit: 62px; } #adaSerit { font-size: 16px; } #adaSerit span { display: block; } }
+  </style>
+  <!-- SERIT SONU (1) -->
 </head>
 <body>
 
+<!-- SERIT BASI (2) -->
+<div id="adaSerit" role="status"><div><span>Sitemiz kurulum aşamasındadır.</span> <span>Henüz ilan kabul etmiyoruz.</span></div></div>
+<!-- SERIT SONU (2) -->
+
 <header>
-  <h1>Emlakmenkul: emlak ofisleri için sesli ilan asistanı</h1>
-  <p>Ziyaretçi sorar, site ilanları bulur ve sesli okur.</p>
+  <h1>Emlakmenkul: Sakarya emlak ilan sitesi</h1>
+  <p>Kurulum aşamasındayız, henüz ilan kabul etmiyoruz.</p>
 </header>
 
 <main>
 <section class="hero">
-  <h2>Emlak sitenizle konuşulsun</h2>
-  <p>Müşteriniz liste karıştırmaz. Mikrofona basıp aradığını söyler, uygun arsa ve daireler karşısına çıkar.</p>
+  <h2>Yakında hizmetinizdeyiz</h2>
+  <p>Mal sahiplerinin ve gayrimenkul danışmanlarının ilanlarını kurallara uygun şekilde yayınlayan, sesli asistanı olan bir site hazırlıyoruz.</p>
   <a class="btn-call" href="tel:+905398452614">0539 845 26 14</a>
 </section>
 
 <div class="container">
   <div id="adaTanitim">
-  <p>Emlakmenkul, emlak ofisleri için hazırlanmış konuşan bir ilan sitesidir. Ofisin arsa, satılık daire ve kiralık daire ilanları tek yerde durur. Ziyaretçi ister listeden süzer, ister asistana sorar.</p>
+  <p>Emlakmenkul şu anda kurulum aşamasındadır, henüz ilan kabul etmiyoruz.</p>
   <div class="card">
-    <h3>Ofisinize ne sağlar?</h3>
+    <h3>Site tamamlandığında ne sunmayı planlıyoruz?</h3>
     <div class="grid">
       <div class="stat">
-        <strong>Sesli arama</strong>
-        <span>"Ferizli'de kiralık daire var mı?" diye sorulur. Asistan uygun ilanları bulur, sesli okur.</span>
+        <strong>Mal sahiplerine</strong>
+        <span>Kendi evinizin ve arsanızın ilanını kendiniz yayınlayabileceksiniz.</span>
       </div>
       <div class="stat">
-        <strong>Kolay ilan girişi</strong>
-        <span>Yetkili kendi şifresiyle girer, formu doldurur, resimleri ekler. İlan numarasını site verir.</span>
+        <strong>Gayrimenkul danışmanlarına</strong>
+        <span>Yetki belgeli danışmanlar, mal sahibinden izin aldıkları ilanları yayınlayabilecek.</span>
       </div>
       <div class="stat">
-        <strong>Düzenli ilanlar</strong>
-        <span>Arsa, satılık daire ve kiralık daire ayrı sayfalarda durur. Şehir, ilçe ve mahalleye göre süzülür.</span>
-      </div>
-      <div class="stat">
-        <strong>Uygulama gerekmez</strong>
-        <span>Telefonda da bilgisayarda da tarayıcıdan açılır.</span>
+        <strong>Ziyaretçilere</strong>
+        <span>Aradığınız evi ya da arsayı sesli asistana sorup bulabileceksiniz.</span>
       </div>
     </div>
   </div>
   <div class="card">
-    <h3>Ofisiniz için görüşelim</h3>
-    <p>Siteyi kendi ilanlarınızla görmek isterseniz Sait Candemir'i arayın: <a href="tel:+905398452614" style="color:var(--ana);font-weight:700;white-space:nowrap">0539 845 26 14</a></p>
-    <div class="note">Emlakmenkul emlak aracılığı yapmaz, emlak ofislerine site ve asistan sunar. İlanları, yetki belgesi olan ofisler kendi adlarına yayınlar.</div>
+    <h3>Güvenli ilan için hazırlanıyoruz</h3>
+    <p>Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi'ne (EİDS) bağlanmak için hazırlık yapıyoruz. Bağlantı tamamlanmadan ilan yayınlamayacağız.</p>
+    <div class="note">Emlakmenkul alım, satım ve kiralamaya aracılık etmez. Bilgi için Sait Candemir: <a href="tel:+905398452614" style="color:var(--ana);font-weight:700;white-space:nowrap">0539 845 26 14</a></div>
   </div>
   </div>
 </div>
@@ -193,7 +207,7 @@
   Sait Candemir, <a href="tel:+905398452614" style="color:var(--ana); text-decoration:none; font-weight:600;">0539 845 26 14</a>
 </footer>
 
-<div id="adaBekle" role="status" style="position:fixed;left:0;right:0;bottom:0;background:#e8a33d;color:#12382f;text-align:center;padding:10px;font-weight:700">İlanlar ve asistan yükleniyor...</div>
+<div id="adaBekle" role="status" style="position:fixed;left:0;right:0;bottom:0;background:#e8a33d;color:#12382f;text-align:center;padding:10px;font-weight:700">Site yükleniyor...</div>
 <script>new Function(new TextDecoder().decode(Uint8Array.from(atob("KGZ1bmN0aW9uIChrYXBpKSB7CiAgdmFyIGJlbiA9IGRvY3VtZW50LmN1cnJlbnRTY3JpcHQ7IGlmIChiZW4pIGJlbi5yZW1vdmUoKTsKICB2YXIgcyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NjcmlwdCcpLCBoID0gbG9jYXRpb24uaG9zdG5hbWUsIHlvbCA9IG51bGw7CiAgdHJ5IHsgeW9sID0gc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbSgnYWRhX3lvbCcpOyB9IGNhdGNoIChlKSB7fQogIGlmICgvXih3d3dcLik/ZW1sYWttZW5rdWxcLmNvbSQvLnRlc3QoaCkpIGggPSB5b2wgPyAnZW1sYWttZW5rdWwuY29tJyA6ICdhZGEuZW1sYWttZW5rdWwuY29tJzsKICBzLnNyYyA9IGthcGkgKyAnP3c9ZWtyYW4meT0nICsgZW5jb2RlVVJJQ29tcG9uZW50KGgpICsgJyZpPScgKyBoLmxlbmd0aCAqIDExOwogIHMub25sb2FkID0gZnVuY3Rpb24gKCkgeyBzLnJlbW92ZSgpOyB0cnkgeyBpZiAod2luZG93LmFkYUthbGthbikgeyBpZiAoIXlvbCkgc2Vzc2lvblN0b3JhZ2UucmVtb3ZlSXRlbSgnYWRhX3lvbCcpOyB9IGVsc2UgaWYgKCF5b2wpIHNlc3Npb25TdG9yYWdlLnNldEl0ZW0oJ2FkYV95b2wnLCAnMScpOyB9IGNhdGNoIChlKSB7fSB9OwogIHMub25lcnJvciA9IGZ1bmN0aW9uICgpIHsKICAgIHMucmVtb3ZlKCk7CiAgICB2YXIgYiA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdhZGFCZWtsZScpOyBpZiAoYikgYi50ZXh0Q29udGVudCA9ICdTaXRlIMWfdSBhbiBhw6fEsWxhbWFkxLEsIHNheWZhecSxIHllbmlsZXlpbi4nOwogIH07CiAgZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChzKTsKfSkoImh0dHBzOi8vc2NyaXB0Lmdvb2dsZS5jb20vbWFjcm9zL3MvQUtmeWNieWhVcmlfQ2lfWElxdjVoakhEUFA3OUF1dHhDaGxVVkN6ZGVPSXptTkhod1laZGVDRUJObS0zX1RCblN5Y25oNzB4NWcvZXhlYyIpOw=="),function(c){return c.charCodeAt(0)})))()</script>
 
 </body>
