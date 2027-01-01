@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ============================================================
-     EMLAKMENKUL - haritacilik.html - v1 (02.01.2027)
+     EMLAKMENKUL - haritacilik.html - v2 (02.01.2027)
      NE İŞE YARAR : Haritacılık hizmetleri sayfası. Ana siteden bağımsızdır.
                     Burada bir şey bozulursa emlak sitesi çalışmaya devam eder.
      YAZILAR      : Hizmet kartları bu dosyada DEĞİL, tabloda:
@@ -11,7 +11,7 @@
        [1 RENKLER]    renkler ve yazı boyu
        [2 GÖRÜNÜŞ]    kutular, kartlar, telefonda görünüş
        [3 ÜST ŞERİT]  logo ve telefon
-       [4 KARŞILAMA]  büyük başlık, arama kutusu, parsel çizimi
+       [4 ASİSTAN VE KARŞILAMA]  mikrofon, yazı kutusu, başlık, parsel çizimi
        [5 KARTLAR]    kartların duracağı yer (içi tablodan dolar)
        [6 ALT BÖLÜM]  nasıl çalışıyoruz, son yazılar
        [7 AYARLAR]    telefon ve düğme yazıları
@@ -19,6 +19,7 @@
        [9 ÇALIŞAN KISIM]  tabloyu okuyan ve mesajı yollayan kod, buraya dikkat
 
      SÜRÜMLER     : v1 ilk sürüm
+                    v2 asistan (mikrofon, yazı kutusu), konuşan küçük kartlar, kartlara göre çapraz soru
      Değiştirince yukarıdaki sürüm numarasını artır: v2, v3...
      ============================================================ -->
 <html lang="tr">
@@ -41,7 +42,9 @@
   --yazi:   #1c2b26;   /* yazı rengi */
   --soluk:  #4c5a54;   /* ikinci derece yazı */
   --cizgi:  #9db0a7;   /* kart kenarları */
-  --boy:    18px;      /* yazı boyu: büyütmek için 19px, 20px yap */
+  --boy:    17px;      /* yazı boyu: büyütmek için 18px, 19px yap */
+  --minik:  13px;      /* kartların altındaki küçük yazı */
+  --kart:   168px;     /* kartın genişliği: küçültürsen bir sıraya daha çok kart sığar */
 }
 
 /* ============ [2 GÖRÜNÜŞ] ============ */
@@ -71,37 +74,55 @@ button { cursor: pointer; }
 .logo img { width: 44px; height: 44px; border: 2px solid var(--turuncu); border-radius: 50%; }
 .ust .geri { color: #dbe7e2; text-decoration: underline; text-underline-offset: 4px; }
 
+/* asistan: solda mikrofon, ortada kutu, sağda Gönder ve Sustur. Hem üstte hem kartın içinde aynı parça kullanılır */
+.asistan-serit { background: var(--yesil); padding: 12px 0; }
+.asistan { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; color: #fff; }
+.mik { width: 80px; height: 80px; border: 4px solid #fff; border-radius: 50%; background: #c8402a; color: #fff; padding: 0; display: grid; place-items: center; }
+.mik svg { width: 38px; height: 38px; } .mik.acik { background: #fff; color: #c8402a; border-color: #c8402a; }
+.asistan textarea { display: block; width: 100%; height: 80px; padding: 10px 13px; border: 0; border-radius: 8px; resize: vertical; color: var(--yazi); background: #fff; }
+.asistan .tus2 { display: flex; flex-direction: column; gap: 8px; } .asistan .tus2 button { min-width: 112px; padding: 5px 14px; border: 2px solid #fff; border-radius: 8px; font-weight: 600; background: transparent; color: #fff; } .asistan .tus2 .gonder { background: #fff; color: var(--koyu); }
+.asistan .durumu, .asistan .cevabi { grid-column: 1 / -1; } .asistan .durumu { font-size: 15px; } .asistan .durumu:empty { display: none; }
+.cevabi { background: var(--koyu); color: #fff; border-radius: 8px; padding: 11px 15px; } .cevabi .sordu { opacity: .8; font-size: 15px; } .cevabi .tuslar { margin-top: 10px; } .cevabi .dugme { padding: 6px 14px; font-size: 16px; }
+.pencere .asistan { background: var(--yesil); border-radius: 8px; padding: 12px; margin-top: 20px; grid-template-columns: auto minmax(0, 1fr); }
+.pencere .mik { width: 56px; height: 56px; border-width: 3px; } .pencere .mik svg { width: 27px; height: 27px; } .pencere .asistan textarea { height: 58px; } .pencere .asistan .tus2 { grid-column: 1 / -1; flex-direction: row; } .pencere .asistan .tus2 button { flex: 1; }
+
+.asistan textarea::placeholder { font-size: 15px; }
+.pencere-ust + .tuslar .dugme { padding: 6px 13px; font-size: 16px; }
+
+/* aşağı inince köşede duran küçük mikrofon */
+.kose-mik { position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 62px; height: 62px; border-width: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); } .kose-mik svg { width: 30px; height: 30px; }
+
 /* karşılama: solda yazı, sağda parsel çizimi */
 .karsilama { background: #eef3f0; border-bottom: 1px solid var(--cizgi); }
-.karsilama .orta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px 44px; align-items: center; padding-top: 38px; padding-bottom: 38px; }
-.karsilama h1 { font-size: clamp(32px, 4.6vw, 52px); letter-spacing: -.015em; }
-.karsilama .alt { margin: 14px 0 22px; max-width: 46ch; font-size: 1.06em; }
-.ara { display: block; width: 100%; max-width: 480px; padding: 14px 16px; border: 2px solid var(--koyu); border-radius: 6px; background: #fff; color: var(--yazi); font-size: 1.06em; }
-label.ust-yazi { display: block; font-weight: 700; margin-bottom: 6px; }
+.karsilama .orta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 10px 40px; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+.karsilama h1 { font-size: clamp(27px, 3.4vw, 38px); letter-spacing: -.01em; }
+.karsilama .alt { margin: 8px 0 14px; max-width: 62ch; }
+.ara { display: block; width: 100%; max-width: 420px; padding: 9px 13px; border: 2px solid var(--koyu); border-radius: 6px; background: #fff; color: var(--yazi); }
+label.ust-yazi { display: block; font-weight: 700; margin-bottom: 4px; }
 .pafta { width: 100%; height: auto; display: block; }
 .pafta .parsel { fill: #fff; stroke: var(--koyu); stroke-width: 2; cursor: pointer; transition: fill .15s; }
 .pafta .parsel:hover { fill: #fdf1dc; }
 .pafta .parsel.secili { fill: var(--turuncu); }
-.pafta text { font-weight: 700; font-size: 17px; fill: var(--koyu); text-anchor: middle; pointer-events: none; }
+.pafta text { font-weight: 700; font-size: 24px; fill: var(--koyu); text-anchor: middle; pointer-events: none; }
 .pafta .nokta { fill: #fff; stroke: #b8331f; stroke-width: 2; pointer-events: none; }
 
 /* konu düğmeleri */
-.konular { display: flex; flex-wrap: wrap; gap: 8px; padding: 26px 0 8px; }
-.konular button { border: 1.5px solid var(--koyu); background: transparent; color: var(--koyu); border-radius: 6px; padding: 8px 15px; font-weight: 600; }
+.konular { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 4px; }
+.konular button { border: 1.5px solid var(--koyu); background: transparent; color: var(--koyu); border-radius: 6px; padding: 5px 13px; font-weight: 600; font-size: 16px; }
 .konular button[aria-pressed=true] { background: var(--koyu); color: #fff; }
 
-/* kartlar: bitişik parseller gibi yan yana durur */
-.bolum { padding: 22px 0 10px; }
-.bolum-bas { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-.bolum-bas svg { width: 58px; height: 58px; flex: none; }
-.bolum-bas h2 { font-size: 27px; }
-.kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 2px; background: var(--koyu); border: 2px solid var(--koyu); }
-.kart { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; border: 0; background: var(--kagit); color: var(--yazi); padding: 20px 22px 18px; }
-.kart:hover { background: #fdf6e8; }
-.kart b { font-size: 1.16em; color: var(--koyu); line-height: 1.25; }
-.kart span { color: var(--soluk); }
-.kart i { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 700; color: var(--yesil); text-decoration: underline; text-underline-offset: 4px; }
-.kartlar .bosluk { background: #c5d2cb; }
+/* kartlar: solda konu, sağda küçük kartlar. Basınca kart açılır ve konuşur */
+.bolum { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 18px; align-items: start; padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.bolum:first-child { border-top: 0; }
+.bolum-bas { display: flex; align-items: center; gap: 10px; }
+.bolum-bas svg { width: 40px; height: 40px; flex: none; }
+.bolum-bas h2 { font-size: 19px; }
+.kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--kart)), 1fr)); gap: 8px; }
+.kart { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 2px 6px; align-content: start; text-align: left; border: 2px solid var(--koyu); border-radius: 6px; background: var(--kagit); color: var(--yazi); padding: 8px 10px 9px; }
+.kart:hover { background: #fdf1dc; }
+.kart b { font-size: 16px; color: var(--koyu); line-height: 1.25; }
+.kart svg { width: 18px; height: 18px; color: var(--yesil); margin-top: 1px; }
+.kart span { grid-column: 1 / -1; font-size: var(--minik); line-height: 1.35; color: var(--soluk); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .durum { padding: 30px 0; }
 .durum .dugme { margin-top: 12px; }
 
@@ -112,6 +133,7 @@ dialog::backdrop { background: rgba(18, 56, 47, .62); }
 .pencere-ust { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
 .pencere h2 { font-size: 29px; }
 .pencere h3 { font-size: 19px; margin: 20px 0 6px; }
+.pencere .parca { border-left: 5px solid transparent; margin-left: -14px; padding: 2px 8px 6px 9px; border-radius: 4px; } .pencere .parca h3 { margin-top: 10px; } .pencere .parca.okunuyor { background: #fdf1dc; border-left-color: var(--turuncu); }
 .pencere ul, .pencere ol { padding-left: 24px; } .pencere li { margin: 4px 0; }
 .kapat { flex: none; border: 2px solid var(--koyu); border-radius: 6px; background: #fff; color: var(--koyu); font-weight: 700; padding: 6px 14px; }
 .tuslar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -126,9 +148,9 @@ dialog::backdrop { background: rgba(18, 56, 47, .62); }
 .tamam { margin-top: 20px; padding: 16px 18px; background: #d9efe2; color: #17533a; font-weight: 700; border-radius: 6px; }
 
 /* alt bölüm */
-.calisma { background: var(--koyu); color: #e6efeb; margin-top: 34px; padding: 38px 0; }
-.calisma h2 { color: #fff; font-size: 29px; }
-.calisma ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 34px; padding: 0; margin: 20px 0 26px; list-style: none; counter-reset: adim; }
+.calisma { background: var(--koyu); color: #e6efeb; margin-top: 18px; padding: 22px 0; }
+.calisma h2 { color: #fff; font-size: 23px; }
+.calisma ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 34px; padding: 0; margin: 12px 0 16px; list-style: none; counter-reset: adim; }
 .calisma li { counter-increment: adim; border-top: 3px solid var(--turuncu); padding-top: 12px; }
 .calisma li b { display: block; color: #fff; font-size: 1.1em; } .calisma li b::before { content: counter(adim) ". "; }
 .calisma .dugme { border-color: #fff; }
@@ -137,7 +159,12 @@ dialog::backdrop { background: rgba(18, 56, 47, .62); }
 /* telefonda görünüş */
 .tel-serit { display: none; }
 @media (max-width: 800px) {
-  .karsilama .orta { grid-template-columns: minmax(0, 1fr); padding-top: 26px; padding-bottom: 22px; }
+  .karsilama .orta { grid-template-columns: minmax(0, 1fr); }
+  .pafta { max-width: 340px; margin: 0 auto; }
+  .bolum { grid-template-columns: minmax(0, 1fr); }
+  .kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .asistan { grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; } .asistan .tus2 { grid-column: 1 / -1; flex-direction: row; } .asistan .tus2 button { flex: 1; }
+  .asistan-serit .mik { width: 68px; height: 68px; } .kose-mik { bottom: 82px; right: 12px; }
   .ust .telefon { display: none; }
   .pencere { padding: 18px 16px 22px; }
   .tel-serit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 12px; background: var(--koyu); }
@@ -158,13 +185,14 @@ dialog::backdrop { background: rgba(18, 56, 47, .62); }
 </header>
 
 <main>
-<!-- ============ [4 KARŞILAMA] ============ -->
+<!-- ============ [4 ASİSTAN VE KARŞILAMA] ============ -->
+<div class="asistan-serit" id="serit" hidden><div class="orta" id="ustAsistan"></div></div>
 <section class="karsilama">
   <div class="orta">
     <div>
       <h1>Arsanızla ilgili ne lazım?</h1>
-      <p class="alt">Sınırını bulmak, ikiye bölmek, imarına bakmak ya da kazı hesabı yaptırmak. Haritacılık hizmetlerinde sitemizin yetkilisi ve yöneticisi Sait Candemir yardımcı olur.</p>
-      <label class="ust-yazi" for="ara">Hizmet arayın</label>
+      <p class="alt">Karta basın, size anlatsın. Haritacılık hizmetlerinde sitemizin yetkilisi ve yöneticisi Sait Candemir yardımcı olur.</p>
+      <label class="ust-yazi" for="ara">Kart bulun</label>
       <input class="ara" id="ara" type="search" placeholder="Örnek: sınır, ifraz, drone" autocomplete="off">
     </div>
 
@@ -223,6 +251,9 @@ dialog::backdrop { background: rgba(18, 56, 47, .62); }
   <button class="dugme" type="button" id="seritMesaj">Mesaj bırak</button>
 </div>
 
+<!-- aşağı inince çıkan küçük mikrofon -->
+<button class="mik kose-mik" type="button" id="koseMik" aria-label="Asistana sor" hidden></button>
+
 <dialog id="pencere" aria-labelledby="pencereAd"><div class="pencere" id="pencereIc"></div></dialog>
 
 <script>
@@ -231,7 +262,8 @@ var TELEFON = '0539 845 26 14';
 var YAZI = {
   ara: 'Ara: ' + TELEFON,
   mesaj: 'Mesaj bırak',
-  ayrinti: 'Ayrıntıya bak',
+  sor: 'Mikrofona basıp konuşun ya da yazın. Örnek: Arsamı bölmek için hangi evrak lazım?',
+  sorKart: 'Bu iş hakkında sorun. Örnek: Hangi evrak lazım?',
   nedir: 'Nedir?',
   zaman: 'Ne zaman gerekir?',
   evrak: 'Hangi evrak istenir?',
@@ -239,6 +271,7 @@ var YAZI = {
   bulunamadi: 'Bu sözle bir hizmet bulamadık. Aramayı silin ya da bizi arayın, birlikte bakalım.',
   yuklenemedi: 'Hizmet listesi şu an yüklenemedi. Tekrar deneyin ya da arayın: ' + TELEFON
 };
+var KART_KONUSSUN = true;      // karta basınca okusun mu: true ya da false
 
 /* ============ [8 ÇİZİMLER] ============
    Konunun adı tablodaki "Konu" sütunuyla aynı olmalı. Yeni konu eklersen buraya bir satır çizim ekle,
@@ -257,7 +290,7 @@ var CIZIM = {
 (function () {
   var KAPI = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5aFVyaV9DaV9YSXF2NWhqSERQUDc5QXV0eENobFVWQ3pkZU9Jem1OSGh3WVpkZUNFQk5tLTNfVEJuU3ljbmg3MHg1Zy9leGVj'), IMZA = 'y=ada.emlakmenkul.com&i=209';      // ana sitenin beyni
   var KARTLAR = [], KVKK = 'Telefon numaranız, size geri dönüş yapmak ve hizmetinizi sağlamak amacıyla kayda alınacaktır. Veri sorumlusu: Sait Candemir, ' + TELEFON + '.';
-  var konu = '', mesajAcik = true, $ = function (id) { return document.getElementById(id); };
+  var konu = '', mesajAcik = true, asistanAcik = false, once = [], acikKart = null, $ = function (id) { return document.getElementById(id); };
   var liste = $('liste'), konular = $('konular'), ara = $('ara'), pencere = $('pencere'), ic = $('pencereIc');
 
   // Küçük yardımcı: etiket yapar. Tablodan gelen yazı hep düz yazı olarak konur
@@ -274,7 +307,7 @@ var CIZIM = {
     window.haritaVeri = son; var sure = setTimeout(function () { son(null); }, 30000); s.onerror = function () { son(null); };
     s.src = KAPI + '?w=veri&s=haritacilik&' + IMZA + '&cb=haritaVeri&t=' + Date.now(); document.head.appendChild(s);
   }
-  function al(v) { KARTLAR = v.kartlar || []; KVKK = v.kvkk || KVKK; mesajAcik = v.mesaj !== false; $('genelMesaj').hidden = $('seritMesaj').hidden = !mesajAcik; ciz(); }
+  function al(v) { KARTLAR = v.kartlar || []; KVKK = v.kvkk || KVKK; mesajAcik = v.mesaj !== false; asistanAcik = v.asistan === true; $('serit').hidden = !asistanAcik; if (asistanAcik && !$('ustAsistan').firstChild) { $('ustAsistan').appendChild(asistan(null)); koseKur(); } $('genelMesaj').hidden = $('seritMesaj').hidden = !mesajAcik; ciz(); }
   function olmadi() { var d = yap('div', 'durum'); d.append(yap('p', '', YAZI.yuklenemedi), dugme('Tekrar dene', 'dugme', function () { liste.replaceChildren(yap('p', 'durum', 'Hizmetler yükleniyor...')); oku(); })); liste.replaceChildren(d); }
 
   /* --- kartları çiz --- */
@@ -290,27 +323,90 @@ var CIZIM = {
     adlar.forEach(function (a) {
       var l = bulunan.filter(function (k) { return k.konu === a; }); if (!l.length) return;
       var b = yap('section', 'bolum'), u = yap('div', 'bolum-bas'), g = yap('div', 'kartlar'); u.append(resim(a), yap('h2', '', a));
-      l.forEach(function (k) { var t = dugme(undefined, 'kart', function () { ac(k); }); t.append(yap('b', '', k.ad), yap('span', '', k.nedir), yap('i', '', YAZI.ayrinti)); g.appendChild(t); });
-      b.append(u, g); liste.appendChild(b); bosluk(g, l.length);
+      l.forEach(function (k) { var t = dugme(undefined, 'kart', function () { ac(k); }); t.append(yap('b', '', k.ad), simge('ses'), yap('span', '', k.nedir)); g.appendChild(t); });
+      b.append(u, g); liste.appendChild(b);
     });
   }
-  // Son satırda boş kalan yer koyu görünmesin
-  function bosluk(g, n) { g.querySelectorAll('.bosluk').forEach(function (x) { x.remove(); }); var s = getComputedStyle(g).gridTemplateColumns.split(' ').length, e = (s - n % s) % s; if (e) { var b = yap('div', 'bosluk'); b.style.gridColumn = 'span ' + e; g.appendChild(b); } }
-  window.addEventListener('resize', function () { document.querySelectorAll('.kartlar').forEach(function (g) { bosluk(g, g.querySelectorAll('.kart').length); }); });
   function sec(k) { konu = k === konu ? '' : k; ciz(); }
 
   /* --- karta basınca açılan pencere --- */
-  function ac(k) {
-    ic.replaceChildren(); var u = yap('div', 'pencere-ust'), h = yap('h2', '', k ? k.ad : 'Mesaj bırakın'); h.id = 'pencereAd'; u.append(h, dugme('Kapat', 'kapat', function () { pencere.close(); })); ic.appendChild(u);
+  function ac(k, sessiz) {
+    sus(); acikKart = k || null; if (k) once = [k.ad].concat(once.filter(function (x) { return x !== k.ad; })).slice(0, 4);
+    ic.replaceChildren(); var u = yap('div', 'pencere-ust'), h = yap('h2', '', k ? k.ad : sessiz === 'sor' ? 'Asistana sorun' : 'Mesaj bırakın'), okunacak = []; h.id = 'pencereAd'; u.append(h, dugme('Kapat', 'kapat', function () { pencere.close(); })); ic.appendChild(u);
     if (k) {
-      [['nedir', k.nedir], ['zaman', k.zaman]].forEach(function (x) { if (x[1]) ic.append(yap('h3', '', YAZI[x[0]]), yap('p', '', x[1])); });
-      if (k.evrak.length) ic.append(yap('h3', '', YAZI.evrak), maddeler('ul', k.evrak)); if (k.adim.length) ic.append(yap('h3', '', YAZI.adim), maddeler('ol', k.adim));
-      var t = yap('div', 'tuslar'); t.append(araTusu()); if (mesajAcik) t.append(dugme(YAZI.mesaj, 'dugme', function () { this.hidden = true; form(k); })); ic.appendChild(t);
-    } else form(null);
+      [['nedir', k.nedir], ['zaman', k.zaman], ['evrak', k.evrak, 'ul'], ['adim', k.adim, 'ol']].forEach(function (x) {
+        if (!x[1] || !x[1].length) return; var p = yap('div', 'parca'); p.append(yap('h3', '', YAZI[x[0]]), x[2] ? maddeler(x[2], x[1]) : yap('p', '', x[1])); ic.appendChild(p);
+        okunacak.push({ yazi: (okunacak.length ? YAZI[x[0]] : k.ad + '.') + ' ' + [].concat(x[1]).map(nokta).join(' '), kutu: p });
+      });
+      var t = yap('div', 'tuslar'), din = dugme('', 'dugme', function () { if (din.caliyor) sus(); else dinle(); }); t.append(din, araTusu()); if (mesajAcik) t.append(dugme(YAZI.mesaj, 'dugme', function () { this.hidden = true; sus(); form(k); })); u.after(t); t.style.margin = '0 0 6px';
+      var durum = function (v) { din.caliyor = v; din.textContent = v ? 'Sustur' : 'Dinle'; if (!v) okunacak.forEach(function (o) { o.kutu.classList.remove('okunuyor'); }); };
+      var dinle = function () { konus(okunacak.map(function (o) { return { yazi: o.yazi, once: function () { okunacak.forEach(function (y) { y.kutu.classList.toggle('okunuyor', y === o); }); } }; }), function () { durum(false); }); durum(true); };
+      durum(false); din.hidden = !window.speechSynthesis;
+    } else if (sessiz !== 'sor') form(null);
+    if (asistanAcik && (k || sessiz === 'sor')) ic.appendChild(asistan(k));
     if (!pencere.open) pencere.showModal(); pencere.scrollTop = 0;
+    if (k && KART_KONUSSUN && sessiz !== true && window.speechSynthesis) dinle();
   }
+  function nokta(y) { y = String(y).trim(); return /[.!?]$/.test(y) ? y : y + '.'; }
   function maddeler(e, l) { var u = yap(e); l.forEach(function (x) { u.appendChild(yap('li', '', x)); }); return u; }
+  pencere.addEventListener('close', function () { sus(); dinlemeBitir(); acikKart = null; });
   pencere.onclick = function (e) { if (e.target === pencere) pencere.close(); };      // dışına basınca kapanır
+
+  /* --- ses: cümle cümle okur. sus() her şeyi durdurur --- */
+  var sesNo = 0, sesBitti = null, tutulan = null;
+  function sus() { sesNo++; if (window.speechSynthesis) speechSynthesis.cancel(); var b = sesBitti; sesBitti = null; if (b) b(); }
+  function sesSec() { var l = speechSynthesis.getVoices().filter(function (v) { return /^tr/i.test(v.lang); }); return l.filter(function (v) { return /yelda|emel|filiz|seda|zeynep|elif|female|kad[ıi]n/i.test(v.name + ' ' + v.voiceURI); })[0] || l[0]; }
+  function konus(p, bitti) {
+    sus(); if (!window.speechSynthesis) { if (bitti) bitti(); return; } var no = sesNo, l = [].concat(p).map(function (x) { return typeof x === 'string' ? { yazi: x } : x; }), i = 0; sesBitti = bitti || null;
+    (function sonraki() {
+      if (no !== sesNo) return; if (i >= l.length) { var b = sesBitti; sesBitti = null; if (b) b(); return; }
+      var x = l[i++], c = x.yazi.replace(/0539 845 26 14/g, '0 5 3 9, 8 4 5, 26, 14').replace(/([.!?])\s+/g, '$1\n').split('\n').filter(function (y) { return /[^\s.,!?]/.test(y); }); if (x.once) x.once();
+      (function oku(j) { if (no !== sesNo) return; if (j >= c.length) { setTimeout(sonraki, 250); return; } var u = tutulan = new SpeechSynthesisUtterance(c[j]), s = sesSec(); u.lang = 'tr-TR'; if (s) u.voice = s; u.onend = u.onerror = function () { oku(j + 1); }; speechSynthesis.speak(u); })(0);
+    })();
+  }
+
+  /* --- asistan: mikrofon, kutu, Gönder, Sustur. Üst şeritte ve her kartın içinde aynısı var --- */
+  var SIMGE = { mik: '<rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>', ses: '<path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' };
+  function simge(ad) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' + SIMGE[ad] + '</g>'; return s; }
+  var tanima = null; function dinlemeBitir() { if (tanima) { tanima.iptal = true; tanima.dur(); } }
+  function asistan(k) {
+    var a = yap('div', 'asistan'), mik = dugme(undefined, 'mik', bas), kutu = yap('textarea'), t = yap('div', 'tus2'), gon = dugme('Gönder', 'gonder', sor), durum = yap('div', 'durumu'), cevap = yap('div', 'cevabi'), no = 0;
+    mik.appendChild(simge('mik')); mik.setAttribute('aria-label', 'Mikrofonu aç'); kutu.maxLength = 300; kutu.placeholder = k ? YAZI.sorKart : YAZI.sor; kutu.setAttribute('aria-label', 'Sorunuz'); durum.setAttribute('role', 'status'); cevap.setAttribute('aria-live', 'polite'); cevap.hidden = true;
+    t.append(gon, dugme('Sustur', '', function () { sus(); dinlemeBitir(); durum.textContent = ''; })); a.append(mik, kutu, t, durum, cevap); a.bas = bas;
+    kutu.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sor(); } };
+    // Mikrofon sadece basınca açılır. Bitince Gönder'e basılır
+    function bas() {
+      var T = window.SpeechRecognition || window.webkitSpeechRecognition; if (!T) { durum.textContent = 'Bu tarayıcı sesi yazıya çeviremiyor. Chrome ile açın ya da yazın.'; kutu.focus(); return; }
+      if (tanima) { tanima.dur(); return; } sus(); var r = new T(), d = { iptal: false, dur: function () { r.stop(); } }; tanima = d; r.lang = 'tr-TR'; r.interimResults = true; r.continuous = !/Android/i.test(navigator.userAgent);
+      r.onstart = function () { mik.classList.add('acik'); durum.textContent = 'Dinliyorum... Bitince Gönder\'e basın'; };
+      r.onresult = function (e) { if (d.iptal) return; var y = ''; for (var i = 0; i < e.results.length; i++) y += ' ' + e.results[i][0].transcript; kutu.value = y.replace(/\s+/g, ' ').trim(); };
+      r.onerror = function (e) { if (e.error !== 'aborted') d.hata = e.error === 'not-allowed' ? 'Mikrofon izni kapalı. Adres çubuğunun solundan izin verin.' : 'Ses duyamadım. Tekrar basıp konuşun ya da yazın.'; };
+      r.onend = function () { tanima = null; mik.classList.remove('acik'); if (!d.iptal) durum.textContent = d.hata || (kutu.value.trim() ? 'Yazdım. Doğruysa Gönder\'e basın' : ''); };
+      try { r.start(); } catch (h) { tanima = null; durum.textContent = 'Mikrofon açılamadı. Tekrar deneyin.'; }
+    }
+    function sor() {
+      var soru = kutu.value.trim(), bu = ++no; if (!soru) { durum.textContent = 'Önce sorunuzu söyleyin ya da yazın'; kutu.focus(); return; } if (gon.disabled) return;
+      dinlemeBitir(); sus(); kutu.value = ''; durum.textContent = 'Bakıyorum...'; gon.disabled = true;
+      var g = { soru: soru, kart: acikKart ? acikKart.ad : '', once: once };
+      yolla(Object.assign({ is: 'haritaSor' }, g)).then(function (c) { if (!c.ok || !c.veri.abiyeSor) return c; durum.textContent = 'Bir saniye, kartlara bakıyorum...'; return yolla(Object.assign({ is: 'haritaAbi' }, g)); })
+        .catch(function () { return { ok: false, hata: 'Bağlantı kurulamadı. Tekrar deneyin ya da arayın: ' + TELEFON }; })
+        .then(function (c) { gon.disabled = false; if (bu !== no || !a.isConnected) return; durum.textContent = ''; goster(soru, c.ok ? c.veri : { yanit: c.hata, kartlar: [] }); });
+      say('soran');
+    }
+    function goster(soru, v) {
+      var b = yap('div', 'tuslar'), l = (v.kartlar || []).filter(function (x) { return !acikKart || x !== acikKart.ad; });
+      if (v.kartlar && v.kartlar.length) once = v.kartlar.concat(once.filter(function (x) { return v.kartlar.indexOf(x) < 0; })).slice(0, 4);
+      l.forEach(function (x) { var kk = KARTLAR.filter(function (y) { return y.ad === x; })[0]; if (kk) b.append(dugme(kk.ad + ' kartını aç', 'dugme', function () { ac(kk); })); });
+      if (v.ara) b.append(araTusu()); if (v.mesaj && mesajAcik) b.append(dugme(YAZI.mesaj, 'dugme', function () { ac(null); })); if (v.ana) { var an = yap('a', 'dugme', 'Ana sayfaya git'); an.href = '/'; b.append(an); }
+      cevap.replaceChildren(yap('p', 'sordu', 'Siz: ' + soru), yap('p', '', v.yanit)); if (b.firstChild) cevap.append(b); cevap.hidden = false; cevap.scrollIntoView({ block: 'nearest' }); konus(v.yanit);
+    }
+    return a;
+  }
+  // Üstteki asistan ekrandan çıkınca köşede küçük mikrofon belirir, basınca asistan açılıp dinlemeye başlar
+  function koseKur() {
+    var b = $('koseMik'); b.appendChild(simge('mik')); b.onclick = function () { ac(null, 'sor'); ic.querySelector('.asistan').bas(); };
+    new IntersectionObserver(function (l) { b.hidden = l[0].isIntersecting; }).observe($('serit'));
+  }
 
   /* --- mesaj formu --- */
   function form(k) {
@@ -327,7 +423,7 @@ var CIZIM = {
       if (!t.checked) return dur('Göndermek için "Kabul ediyorum" kutusunu işaretleyin.', t);
       g.disabled = true; s.className = 'sonuc'; s.textContent = 'Gönderiliyor...';
       yolla({ is: 'mesaj', hedef: 'harita', tel: tel.value, ad: ad.value.trim(), yazi: (k ? k.ad + ': ' : '') + yazi.value.trim(), kabul: true }).then(function (c) {
-        if (!c.ok) { g.disabled = false; return dur(c.hata); } var p = yap('p', 'tamam', c.veri.yazi); p.setAttribute('role', 'status'); f.replaceWith(p); p.scrollIntoView({ block: 'nearest' });
+        if (!c.ok) { g.disabled = false; return dur(c.hata); } yolla({ is: 'mesajYolla' }).catch(function () {}); var p = yap('p', 'tamam', c.veri.yazi); p.setAttribute('role', 'status'); f.replaceWith(p); p.scrollIntoView({ block: 'nearest' });
       }).catch(function () { g.disabled = false; dur('Bağlantı kurulamadı. Tekrar deneyin ya da arayın: ' + TELEFON); });
     };
   }
@@ -340,6 +436,7 @@ var CIZIM = {
   var kose = {}; document.querySelectorAll('.parsel').forEach(function (p) { p.onclick = function () { sec(p.dataset.konu); konular.scrollIntoView({ block: 'start' }); }; p.getAttribute('points').split(' ').forEach(function (n) { kose[n] = 1; }); });
   $('noktalar').innerHTML = Object.keys(kose).map(function (n) { n = n.split(','); return '<circle class="nokta" cx="' + n[0] + '" cy="' + n[1] + '" r="5"/>'; }).join('');
   ara.oninput = ciz; $('genelMesaj').onclick = $('seritMesaj').onclick = function () { ac(null); };
+  window.addEventListener('pagehide', function () { sus(); });
   document.querySelectorAll('[data-ara]').forEach(function (a) { a.onclick = function () { say('ara'); }; });
   try { var eski = JSON.parse(localStorage.getItem('em_harita')); if (eski && eski.kartlar) al(eski); } catch (h) {}      // son görülen kartlar hemen çıkar, arkadan tazelenir
   oku(); say('acan');
