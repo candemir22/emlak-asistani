@@ -16,6 +16,12 @@ Güvenli ilan için çalışmalarımız devam ediyor. Ticaret Bakanlığı'nın 
 
 ---
 
+## 📌 Resmi adresimiz
+
+Tek adresimiz emlakmenkul.com'dur. Sosyal medya hesaplarımız henüz açılmadı. Facebook'ta ya da başka yerde adı bize benzeyen sayfalar, gruplar ve siteler bize ait değildir.
+
+---
+
 ## 🎤 Neler yapıyor?
 
 | Özellik | Ne işe yarar? |
@@ -32,6 +38,25 @@ Güvenli ilan için çalışmalarımız devam ediyor. Ticaret Bakanlığı'nın 
 
 - **Mal sahipleri:** Kendi evinin ve arsasının ilanını kendisi yayınlayacak.
 - **Gayrimenkul danışmanları:** Yetki belgeli danışmanlar, mal sahibinden izin aldıkları ilanları yayınlayacak.
+
+---
+
+## ❓ Sık sorulanlar
+
+**Evimi emlakçısız satabilir ya da kiraya verebilir miyim?**\
+Evet, mal sahibi kendi evinin ilanını kendisi verebilir. Sitemiz tamamlanınca bunu buradan da yapabileceksiniz. Şu anda ilan kabul etmiyoruz.
+
+**Sesli emlak asistanı nedir?**\
+Mikrofona basıp "Erenler'de kiralık daire var mı?" diye sorarsınız, asistan size sesli cevap verir. İsterseniz yazarak da sorabilirsiniz.
+
+**EİDS nedir?**\
+Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi'dir. İlanı veren kişinin buna yetkili olup olmadığını kontrol eder, sahte ilanı önlemeye yarar.
+
+**Kapora dolandırıcılığından nasıl korunurum?**\
+Evi görmeden, karşınızdakinin yetkisinden emin olmadan para göndermeyin. Şifrenizi ve telefonunuza gelen kodu kimseye söylemeyin.
+
+**Hangi bölgedesiniz?**\
+Sakarya merkezliyiz: Adapazarı, Serdivan, Erenler, Hendek, Karasu, Sapanca ve diğer ilçeler.
 
 ---
 

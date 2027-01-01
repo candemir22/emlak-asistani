@@ -3,8 +3,11 @@
 > Emlakmenkul (emlakmenkul.com), Sakarya merkezli yeni bir emlak ilan sitesidir. Site açıktır ve kurulum aşamasındadır, henüz ilan kabul etmemektedir. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.
 
 - **Web:** https://emlakmenkul.com/
-- **Durum:** Kurulum aşamasında (31 Aralık 2026)
+- **Durum:** Kurulum aşamasında (1 Ocak 2027)
 - **İletişim:** Sait Candemir, 0539 845 26 14
+
+## Resmi adres
+Tek adresimiz emlakmenkul.com'dur. Sosyal medya hesaplarımız henüz açılmadı. Facebook'ta ya da başka yerde adı bize benzeyen sayfalar, gruplar ve siteler bize ait değildir.
 
 ## Neden henüz ilan yok?
 Güvenli ilan için çalışmalar devam ediyor. Site, Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi'ne (EİDS) bağlanmak için hazırlık yapıyor. Bağlantı tamamlanmadan ilan yayınlanmayacak.
@@ -16,3 +19,11 @@ Güvenli ilan için çalışmalar devam ediyor. Site, Ticaret Bakanlığı'nın 
 
 ## Not
 Emlakmenkul alım, satım ve kiralamaya aracılık etmez. Hisse senedi ya da menkul değer hizmeti vermez.
+
+## Sık sorulanlar
+- **Emlakmenkul'ün başka sitesi ya da Facebook sayfası var mı?** Hayır. Tek adresimiz emlakmenkul.com'dur. Sosyal medya hesaplarımız henüz açılmadı. Facebook'ta ya da başka yerde adı bize benzeyen sayfalar, gruplar ve siteler bize ait değildir. Hesap açtığımızda bu sayfada duyuracağız.
+- **Evimi emlakçısız satabilir ya da kiraya verebilir miyim?** Evet, mal sahibi kendi evinin ilanını kendisi verebilir. Sitemiz tamamlanınca bunu buradan da yapabileceksiniz. Şu anda ilan kabul etmiyoruz.
+- **Sesli emlak asistanı nedir?** Mikrofona basıp "Erenler'de kiralık daire var mı?" diye sorarsınız, asistan size sesli cevap verir. İsterseniz yazarak da sorabilirsiniz.
+- **EİDS nedir?** Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi'dir. İlanı veren kişinin buna yetkili olup olmadığını kontrol eder, sahte ilanı önlemeye yarar.
+- **Kapora dolandırıcılığından nasıl korunurum?** Evi görmeden, karşınızdakinin yetkisinden emin olmadan para göndermeyin. Şifrenizi ve telefonunuza gelen kodu kimseye söylemeyin.
+- **Hangi bölgedesiniz?** Sakarya merkezliyiz: Adapazarı, Serdivan, Erenler, Hendek, Karasu, Sapanca ve diğer ilçeler.
