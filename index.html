@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<!-- EMLAKMENKUL - index.html - v12.1 (31.12.2026)
+<!-- EMLAKMENKUL - index.html - v16.2 (01.01.2027)
      NE ISE YARAR : tanitim yazisi (Google ve yapay zeka okur) + siteyi acan satir + en ustteki turuncu serit
      v12 : "kurulum asamasinda, henuz ilan kabul etmiyoruz" seridi; yazilar mal sahiplerine gore yenilendi
      v12.1 : "Sık sorulanlar" karti (yapay zekalar siteyi tanisin diye)
+     v15 : butun dosyalar tek numarada (V15 kilit). Sayfa yazilari v12.1 ile ayni
+     v16 : sayfa ayni, sadece numara (butun dosyalar V16)
+     v16.1: yeni simge (favicon.svg) ve yeni paylasim resmi (paylas.png); tarayici eskisini gostermesin diye ?v=16
+     v16.2: simge artik sayfanin icinde de gorunur (ust baslik, hos geldiniz kutusu, tanitim yazisi) + Google ve telefon icin simge.png
      SERIDI KALDIRMAK ICIN : "SERIT BASI" ile "SERIT SONU" arasini sil (iki yerde var) -->
 <html lang="tr">
 <head>
@@ -12,7 +16,9 @@
   <meta name="description" content="Emlakmenkul, Sakarya merkezli yeni bir emlak ilan sitesidir. Şu anda kurulum aşamasındadır. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://emlakmenkul.com/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=16" type="image/svg+xml">
+  <link rel="icon" href="/simge.png?v=16" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/simge.png?v=16">
 
   <!-- WhatsApp, Facebook gibi yerlerde link paylasilinca cikan resim ve yazi -->
   <meta property="og:type" content="website">
@@ -21,7 +27,7 @@
   <meta property="og:title" content="Emlakmenkul | Sakarya Emlak İlan Sitesi, Kurulum Aşamasında">
   <meta property="og:description" content="Emlakmenkul, Sakarya merkezli yeni bir emlak ilan sitesidir. Şu anda kurulum aşamasındadır. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.">
   <meta property="og:url" content="https://emlakmenkul.com/">
-  <meta property="og:image" content="https://emlakmenkul.com/paylas.png">
+  <meta property="og:image" content="https://emlakmenkul.com/paylas.png?v=16">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -145,6 +151,16 @@
       border-top: 1px solid var(--cizgi);
       margin-top: 24px;
     }
+  </style>
+
+  <!-- SIMGE: sitenin ust basliginda, hos geldiniz kutusunda ve tanitim yazisinda -->
+  <style>
+    #ada .marka::before, #ada .acilis::before, header h1::before { content: ""; background: url("/favicon.svg?v=16") center / 100% 100% no-repeat; border-radius: 50%; box-shadow: 0 0 0 2px #e8a33d; }
+    #ada .marka { display: flex; align-items: center; padding: 7px 0; }
+    #ada .marka::before { flex: none; width: 48px; height: 48px; margin: 0 12px 0 2px; }
+    #ada .acilis::before { display: block; width: 84px; height: 84px; margin: 0 auto 12px; }
+    header h1::before { display: block; width: 84px; height: 84px; margin: 0 auto 12px; }
+    @media (max-width: 720px) { #ada .marka { padding: 6px 0; } #ada .marka::before { width: 40px; height: 40px; margin-right: 9px; } #ada .acilis::before { width: 64px; height: 64px; margin-bottom: 8px; } }
   </style>
 
   <!-- SERIT BASI (1) -->
