@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     EMLAKMENKUL - haritacilik.html - v1 (02.01.2027)
+     NE İŞE YARAR : Haritacılık hizmetleri sayfası. Ana siteden bağımsızdır.
+                    Burada bir şey bozulursa emlak sitesi çalışmaya devam eder.
+     YAZILAR      : Hizmet kartları bu dosyada DEĞİL, tabloda:
+                    SOZLUK > HaritaKartlar. Alta satır ekle, kart kendiliğinden çıkar.
+     MESAJLAR     : MUSTERILER > Haritacilik sayfasına ve Sait'in ntfy adresine düşer.
+
+     NEREYİ DEĞİŞTİRİRSİN (dosyada bu yazıyı ara, Ctrl+F):
+       [1 RENKLER]    renkler ve yazı boyu
+       [2 GÖRÜNÜŞ]    kutular, kartlar, telefonda görünüş
+       [3 ÜST ŞERİT]  logo ve telefon
+       [4 KARŞILAMA]  büyük başlık, arama kutusu, parsel çizimi
+       [5 KARTLAR]    kartların duracağı yer (içi tablodan dolar)
+       [6 ALT BÖLÜM]  nasıl çalışıyoruz, son yazılar
+       [7 AYARLAR]    telefon ve düğme yazıları
+       [8 ÇİZİMLER]   her konunun küçük resmi
+       [9 ÇALIŞAN KISIM]  tabloyu okuyan ve mesajı yollayan kod, buraya dikkat
+
+     SÜRÜMLER     : v1 ilk sürüm
+     Değiştirince yukarıdaki sürüm numarasını artır: v2, v3...
+     ============================================================ -->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haritacılık Hizmetleri, Sakarya | Emlakmenkul</title>
+<meta name="description" content="Sakarya'da aplikasyon, yer gösterme, ifraz, imar durumu, plankote, yapı aplikasyonu, kübaj ve drone ile arazi alımı. Sait Candemir, 0539 845 26 14.">
+<link rel="canonical" href="https://emlakmenkul.com/haritacilik.html">
+<link rel="icon" href="/favicon.svg?v=16" type="image/svg+xml">
+
+<style>
+/* ============ [1 RENKLER] ============ */
+:root {
+  --koyu:   #12382f;   /* koyu yeşil: üst şerit, başlıklar */
+  --yesil:  #1f5c4a;   /* düğmeler */
+  --turuncu:#e8a33d;   /* çizgiler, işaretler */
+  --zemin:  #d5ded9;   /* sayfanın arkası */
+  --kagit:  #ffffff;   /* kartların içi */
+  --yazi:   #1c2b26;   /* yazı rengi */
+  --soluk:  #4c5a54;   /* ikinci derece yazı */
+  --cizgi:  #9db0a7;   /* kart kenarları */
+  --boy:    18px;      /* yazı boyu: büyütmek için 19px, 20px yap */
+}
+
+/* ============ [2 GÖRÜNÜŞ] ============ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); font: var(--boy)/1.55 Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { color: var(--koyu); line-height: 1.2; text-wrap: balance; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--turuncu); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.orta { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* düğmeler */
+.dugme { display: inline-block; border: 2px solid var(--koyu); border-radius: 6px; padding: 11px 20px; font-weight: 700; text-decoration: none; background: var(--kagit); color: var(--koyu); }
+.dugme.dolu { background: var(--yesil); border-color: var(--yesil); color: #fff; }
+.dugme:disabled { opacity: .6; cursor: default; }
+
+/* üst şerit */
+.ust { background: var(--koyu); color: #fff; border-bottom: 4px solid var(--turuncu); }
+.ust .orta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+.ust a { text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; border: 2px solid var(--turuncu); border-radius: 10px; padding: 5px 16px 5px 8px; }
+.logo:hover { background: var(--yesil); }
+.logo img { width: 44px; height: 44px; border: 2px solid var(--turuncu); border-radius: 50%; }
+.ust .geri { color: #dbe7e2; text-decoration: underline; text-underline-offset: 4px; }
+
+/* karşılama: solda yazı, sağda parsel çizimi */
+.karsilama { background: #eef3f0; border-bottom: 1px solid var(--cizgi); }
+.karsilama .orta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px 44px; align-items: center; padding-top: 38px; padding-bottom: 38px; }
+.karsilama h1 { font-size: clamp(32px, 4.6vw, 52px); letter-spacing: -.015em; }
+.karsilama .alt { margin: 14px 0 22px; max-width: 46ch; font-size: 1.06em; }
+.ara { display: block; width: 100%; max-width: 480px; padding: 14px 16px; border: 2px solid var(--koyu); border-radius: 6px; background: #fff; color: var(--yazi); font-size: 1.06em; }
+label.ust-yazi { display: block; font-weight: 700; margin-bottom: 6px; }
+.pafta { width: 100%; height: auto; display: block; }
+.pafta .parsel { fill: #fff; stroke: var(--koyu); stroke-width: 2; cursor: pointer; transition: fill .15s; }
+.pafta .parsel:hover { fill: #fdf1dc; }
+.pafta .parsel.secili { fill: var(--turuncu); }
+.pafta text { font-weight: 700; font-size: 17px; fill: var(--koyu); text-anchor: middle; pointer-events: none; }
+.pafta .nokta { fill: #fff; stroke: #b8331f; stroke-width: 2; pointer-events: none; }
+
+/* konu düğmeleri */
+.konular { display: flex; flex-wrap: wrap; gap: 8px; padding: 26px 0 8px; }
+.konular button { border: 1.5px solid var(--koyu); background: transparent; color: var(--koyu); border-radius: 6px; padding: 8px 15px; font-weight: 600; }
+.konular button[aria-pressed=true] { background: var(--koyu); color: #fff; }
+
+/* kartlar: bitişik parseller gibi yan yana durur */
+.bolum { padding: 22px 0 10px; }
+.bolum-bas { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.bolum-bas svg { width: 58px; height: 58px; flex: none; }
+.bolum-bas h2 { font-size: 27px; }
+.kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 2px; background: var(--koyu); border: 2px solid var(--koyu); }
+.kart { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; border: 0; background: var(--kagit); color: var(--yazi); padding: 20px 22px 18px; }
+.kart:hover { background: #fdf6e8; }
+.kart b { font-size: 1.16em; color: var(--koyu); line-height: 1.25; }
+.kart span { color: var(--soluk); }
+.kart i { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 700; color: var(--yesil); text-decoration: underline; text-underline-offset: 4px; }
+.kartlar .bosluk { background: #c5d2cb; }
+.durum { padding: 30px 0; }
+.durum .dugme { margin-top: 12px; }
+
+/* karta basınca açılan pencere */
+dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; border: 3px solid var(--koyu); border-radius: 8px; padding: 0; color: var(--yazi); background: var(--kagit); }
+dialog::backdrop { background: rgba(18, 56, 47, .62); }
+.pencere { padding: 24px 26px 26px; }
+.pencere-ust { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.pencere h2 { font-size: 29px; }
+.pencere h3 { font-size: 19px; margin: 20px 0 6px; }
+.pencere ul, .pencere ol { padding-left: 24px; } .pencere li { margin: 4px 0; }
+.kapat { flex: none; border: 2px solid var(--koyu); border-radius: 6px; background: #fff; color: var(--koyu); font-weight: 700; padding: 6px 14px; }
+.tuslar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.kucuk { font-size: 16px; color: var(--soluk); }
+
+/* mesaj formu */
+.form { display: grid; gap: 14px; margin-top: 20px; padding: 18px; background: #eef3f0; border: 1px solid var(--cizgi); border-radius: 6px; }
+.form label { font-weight: 700; } .form label.onay { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.form input:not([type=checkbox]), .form textarea { display: block; width: 100%; margin-top: 4px; padding: 11px 13px; border: 1.5px solid #6d7b75; border-radius: 6px; background: #fff; color: var(--yazi); font-weight: 400; }
+.form input[type=checkbox] { width: 24px; height: 24px; flex: none; accent-color: var(--yesil); }
+.sonuc { font-weight: 700; } .sonuc.hata { color: #a82a1c; }
+.tamam { margin-top: 20px; padding: 16px 18px; background: #d9efe2; color: #17533a; font-weight: 700; border-radius: 6px; }
+
+/* alt bölüm */
+.calisma { background: var(--koyu); color: #e6efeb; margin-top: 34px; padding: 38px 0; }
+.calisma h2 { color: #fff; font-size: 29px; }
+.calisma ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 34px; padding: 0; margin: 20px 0 26px; list-style: none; counter-reset: adim; }
+.calisma li { counter-increment: adim; border-top: 3px solid var(--turuncu); padding-top: 12px; }
+.calisma li b { display: block; color: #fff; font-size: 1.1em; } .calisma li b::before { content: counter(adim) ". "; }
+.calisma .dugme { border-color: #fff; }
+.son { padding: 22px 20px 110px; font-size: 16px; color: var(--soluk); } .son p { max-width: 75ch; margin-bottom: 8px; }
+
+/* telefonda görünüş */
+.tel-serit { display: none; }
+@media (max-width: 800px) {
+  .karsilama .orta { grid-template-columns: minmax(0, 1fr); padding-top: 26px; padding-bottom: 22px; }
+  .ust .telefon { display: none; }
+  .pencere { padding: 18px 16px 22px; }
+  .tel-serit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 12px; background: var(--koyu); }
+  .tel-serit .dugme { text-align: center; padding: 12px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============ [3 ÜST ŞERİT] ============ -->
+<header class="ust">
+  <div class="orta">
+    <a class="logo" href="/" aria-label="emlakmenkul.com ana sayfasına dön"><img src="/favicon.svg?v=16" alt="">emlakmenkul.com</a>
+    <a class="geri" href="/">Ana sayfaya dön</a>
+    <a class="dugme telefon" data-ara href="tel:+905398452614">Ara: 0539 845 26 14</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ [4 KARŞILAMA] ============ -->
+<section class="karsilama">
+  <div class="orta">
+    <div>
+      <h1>Arsanızla ilgili ne lazım?</h1>
+      <p class="alt">Sınırını bulmak, ikiye bölmek, imarına bakmak ya da kazı hesabı yaptırmak. Haritacılık hizmetlerinde sitemizin yetkilisi ve yöneticisi Sait Candemir yardımcı olur.</p>
+      <label class="ust-yazi" for="ara">Hizmet arayın</label>
+      <input class="ara" id="ara" type="search" placeholder="Örnek: sınır, ifraz, drone" autocomplete="off">
+    </div>
+
+    <!-- Parsel çizimi: her parsel bir konu. data-konu, tablodaki "Konu" sütunuyla AYNI yazılmalı -->
+    <svg class="pafta" viewBox="0 0 560 400" role="img" aria-label="Altı parselli kadastro krokisi, her parsel bir hizmet konusu">
+      <g fill="none" stroke="#9db0a7" stroke-width="1.3">
+        <path d="M-10 92C90 40 180 70 290 34S470 10 570 44"/><path d="M-10 140C100 84 190 116 300 78S480 52 570 88"/>
+        <path d="M-10 350C110 320 210 372 330 344S500 330 570 356"/><path d="M-10 388C120 356 220 404 340 378S510 366 570 392"/>
+      </g>
+      <path d="M0 236L180 214L372 222L560 196" fill="none" stroke="#c5d2cb" stroke-width="26"/>
+      <path d="M0 236L180 214L372 222L560 196" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>
+      <polygon class="parsel" data-konu="Arazi"            points="34,72 196,48 204,190 26,212"/>
+      <polygon class="parsel" data-konu="Tapu ve kadastro" points="196,48 372,42 366,198 204,190"/>
+      <polygon class="parsel" data-konu="İmar"             points="372,42 528,66 536,174 366,198"/>
+      <polygon class="parsel" data-konu="İnşaat"           points="30,262 182,240 190,366 44,372"/>
+      <polygon class="parsel" data-konu="Ölçüm ve hesap"   points="182,240 372,248 380,362 190,366"/>
+      <polygon class="parsel" data-konu="Drone"            points="372,248 532,222 526,350 380,362"/>
+      <text x="115" y="136">Arazi</text><text x="285" y="116">Tapu ve</text><text x="285" y="138">kadastro</text><text x="452" y="126">İmar</text>
+      <text x="112" y="316">İnşaat</text><text x="282" y="300">Ölçüm</text><text x="282" y="322">ve hesap</text><text x="454" y="302">Drone</text>
+      <g id="noktalar"></g>
+      <!-- kuzey oku -->
+      <g transform="translate(28 30)" stroke="#12382f" stroke-width="2"><path d="M0 16V-16M-6-7L0-18L6-7" fill="none"/></g>
+      <text x="46" y="36">K</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ [5 KARTLAR] : içi tablodan dolar, buraya yazı yazma ============ -->
+<div class="orta">
+  <div class="konular" id="konular" role="group" aria-label="Konu seçin"></div>
+  <div id="liste" aria-live="polite"><p class="durum">Hizmetler yükleniyor, birkaç saniye sürebilir.</p></div>
+</div>
+
+<!-- ============ [6 ALT BÖLÜM] ============ -->
+<section class="calisma">
+  <div class="orta">
+    <h2>İş nasıl ilerler?</h2>
+    <ol>
+      <li><b>Arayın ya da yazın</b>Yerin ilçesini, biliyorsanız ada ve parsel numarasını söyleyin.</li>
+      <li><b>İşi konuşalım</b>Ne gerektiğini, hangi evrakın lazım olduğunu ve ücreti önceden öğrenin.</li>
+      <li><b>Ölçelim, teslim edelim</b>İş yerinde yapılır, çizimi ya da krokisi size verilir.</li>
+    </ol>
+    <button class="dugme" type="button" id="genelMesaj">Mesaj bırak</button>
+  </div>
+</section>
+</main>
+
+<footer class="orta son">
+  <p>Sait Candemir, emlakmenkul.com site yöneticisi. Erenler, Sakarya. Telefon: 0539 845 26 14</p>
+  <p>Bu sayfadaki açıklamalar genel bilgidir. Belediye ve kadastro müdürlüğü ek evrak isteyebilir, işe başlamadan önce birlikte kontrol edilir.</p>
+</footer>
+
+<!-- telefonda altta duran iki düğme -->
+<div class="tel-serit">
+  <a class="dugme" data-ara href="tel:+905398452614">Ara</a>
+  <button class="dugme" type="button" id="seritMesaj">Mesaj bırak</button>
+</div>
+
+<dialog id="pencere" aria-labelledby="pencereAd"><div class="pencere" id="pencereIc"></div></dialog>
+
+<script>
+/* ============ [7 AYARLAR] ============ */
+var TELEFON = '0539 845 26 14';
+var YAZI = {
+  ara: 'Ara: ' + TELEFON,
+  mesaj: 'Mesaj bırak',
+  ayrinti: 'Ayrıntıya bak',
+  nedir: 'Nedir?',
+  zaman: 'Ne zaman gerekir?',
+  evrak: 'Hangi evrak istenir?',
+  adim: 'Nasıl yapılır?',
+  bulunamadi: 'Bu sözle bir hizmet bulamadık. Aramayı silin ya da bizi arayın, birlikte bakalım.',
+  yuklenemedi: 'Hizmet listesi şu an yüklenemedi. Tekrar deneyin ya da arayın: ' + TELEFON
+};
+
+/* ============ [8 ÇİZİMLER] ============
+   Konunun adı tablodaki "Konu" sütunuyla aynı olmalı. Yeni konu eklersen buraya bir satır çizim ekle,
+   eklemezsen "diger" çizimi görünür. */
+var CIZIM = {
+  'Arazi':            '<path d="M10 46L18 14L50 10L56 42Z"/><g fill="#fff" stroke="#b8331f"><circle cx="10" cy="46" r="4"/><circle cx="18" cy="14" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="56" cy="42" r="4"/></g>',
+  'Tapu ve kadastro': '<path d="M8 12H56V52H8ZM30 12L34 52"/><path d="M30 12L34 52" stroke="#e8a33d" stroke-width="4" stroke-dasharray="6 4"/>',
+  'İmar':             '<path d="M6 54H58M10 54V34H26V54M32 54V12H50V54M37 20H45M37 29H45M37 38H45"/><path d="M26 34H32" stroke="#e8a33d" stroke-width="4"/>',
+  'İnşaat':           '<path d="M12 54V22H52V54M12 38H52M32 22V54M6 54H58"/><path d="M4 14H60" stroke="#e8a33d" stroke-width="3" stroke-dasharray="7 4"/>',
+  'Ölçüm ve hesap':   '<path d="M32 26L18 58M32 26L46 58M32 26V58"/><rect x="21" y="8" width="22" height="16" rx="2"/><circle cx="32" cy="16" r="4" fill="#e8a33d" stroke="none"/>',
+  'Drone':            '<path d="M14 20L50 36M50 20L14 36"/><rect x="25" y="22" width="14" height="12" rx="3" fill="#e8a33d"/><path d="M6 18H22M42 18H58M6 38H22M42 38H58M32 40L20 58M32 40L44 58"/>',
+  diger:              '<circle cx="32" cy="26" r="14"/><path d="M32 40V58"/><circle cx="32" cy="26" r="4" fill="#e8a33d" stroke="none"/>'
+};
+
+/* ============ [9 ÇALIŞAN KISIM] : tabloyu okur, mesajı yollar. Değiştirmeden önce dosyanın yedeğini al ============ */
+(function () {
+  var KAPI = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5aFVyaV9DaV9YSXF2NWhqSERQUDc5QXV0eENobFVWQ3pkZU9Jem1OSGh3WVpkZUNFQk5tLTNfVEJuU3ljbmg3MHg1Zy9leGVj'), IMZA = 'y=ada.emlakmenkul.com&i=209';      // ana sitenin beyni
+  var KARTLAR = [], KVKK = 'Telefon numaranız, size geri dönüş yapmak ve hizmetinizi sağlamak amacıyla kayda alınacaktır. Veri sorumlusu: Sait Candemir, ' + TELEFON + '.';
+  var konu = '', mesajAcik = true, $ = function (id) { return document.getElementById(id); };
+  var liste = $('liste'), konular = $('konular'), ara = $('ara'), pencere = $('pencere'), ic = $('pencereIc');
+
+  // Küçük yardımcı: etiket yapar. Tablodan gelen yazı hep düz yazı olarak konur
+  function yap(etiket, sinif, yazi) { var k = document.createElement(etiket); if (sinif) k.className = sinif; if (yazi !== undefined) k.textContent = yazi; return k; }
+  function dugme(yazi, sinif, is) { var b = yap('button', sinif, yazi); b.type = 'button'; b.onclick = is; return b; }
+  function araTusu() { var a = yap('a', 'dugme dolu', YAZI.ara); a.href = 'tel:+90' + TELEFON.replace(/\D/g, '').slice(1); a.onclick = function () { say('ara'); }; return a; }
+  // Türkçe harfe ve büyük küçüğe bakmadan arar
+  function sade(y) { return String(y).toLocaleLowerCase('tr').replace(/[ışğüöçâîû]/g, function (h) { return { 'ı': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a', 'î': 'i', 'û': 'u' }[h]; }); }
+
+  /* --- tabloyu oku --- */
+  function oku() {
+    var s = document.createElement('script'), bitti = false;
+    function son(c) { if (bitti) return; bitti = true; clearTimeout(sure); s.remove(); if (c && c.ok) { al(c.veri); try { localStorage.setItem('em_harita', JSON.stringify(c.veri)); } catch (h) {} } else if (!KARTLAR.length) olmadi(); }
+    window.haritaVeri = son; var sure = setTimeout(function () { son(null); }, 30000); s.onerror = function () { son(null); };
+    s.src = KAPI + '?w=veri&s=haritacilik&' + IMZA + '&cb=haritaVeri&t=' + Date.now(); document.head.appendChild(s);
+  }
+  function al(v) { KARTLAR = v.kartlar || []; KVKK = v.kvkk || KVKK; mesajAcik = v.mesaj !== false; $('genelMesaj').hidden = $('seritMesaj').hidden = !mesajAcik; ciz(); }
+  function olmadi() { var d = yap('div', 'durum'); d.append(yap('p', '', YAZI.yuklenemedi), dugme('Tekrar dene', 'dugme', function () { liste.replaceChildren(yap('p', 'durum', 'Hizmetler yükleniyor...')); oku(); })); liste.replaceChildren(d); }
+
+  /* --- kartları çiz --- */
+  function konuAdlari() { return KARTLAR.map(function (k) { return k.konu; }).filter(function (k, i, l) { return l.indexOf(k) === i; }); }
+  function resim(k) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 64 64'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<g fill="none" stroke="#12382f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' + (CIZIM[k] || CIZIM.diger) + '</g>'; return s; }
+  function ciz() {
+    var soz = sade(ara.value.trim()).split(/\s+/).filter(Boolean), adlar = konuAdlari(); if (konu && adlar.indexOf(konu) < 0) konu = '';
+    konular.replaceChildren.apply(konular, [''].concat(adlar).map(function (k) { var b = dugme(k || 'Hepsi', '', function () { sec(k); }); b.setAttribute('aria-pressed', String(k === konu)); return b; }));
+    document.querySelectorAll('.parsel').forEach(function (p) { p.classList.toggle('secili', p.dataset.konu === konu); });
+    var bulunan = KARTLAR.filter(function (k) { var y = sade([k.konu, k.ad, k.nedir, k.zaman, k.kelime].join(' ')); return (!konu || k.konu === konu) && soz.every(function (s) { return y.indexOf(s) >= 0; }); });
+    liste.replaceChildren();
+    if (!bulunan.length) { var d = yap('div', 'durum'); d.append(yap('p', '', YAZI.bulunamadi), araTusu()); liste.appendChild(d); return; }
+    adlar.forEach(function (a) {
+      var l = bulunan.filter(function (k) { return k.konu === a; }); if (!l.length) return;
+      var b = yap('section', 'bolum'), u = yap('div', 'bolum-bas'), g = yap('div', 'kartlar'); u.append(resim(a), yap('h2', '', a));
+      l.forEach(function (k) { var t = dugme(undefined, 'kart', function () { ac(k); }); t.append(yap('b', '', k.ad), yap('span', '', k.nedir), yap('i', '', YAZI.ayrinti)); g.appendChild(t); });
+      b.append(u, g); liste.appendChild(b); bosluk(g, l.length);
+    });
+  }
+  // Son satırda boş kalan yer koyu görünmesin
+  function bosluk(g, n) { g.querySelectorAll('.bosluk').forEach(function (x) { x.remove(); }); var s = getComputedStyle(g).gridTemplateColumns.split(' ').length, e = (s - n % s) % s; if (e) { var b = yap('div', 'bosluk'); b.style.gridColumn = 'span ' + e; g.appendChild(b); } }
+  window.addEventListener('resize', function () { document.querySelectorAll('.kartlar').forEach(function (g) { bosluk(g, g.querySelectorAll('.kart').length); }); });
+  function sec(k) { konu = k === konu ? '' : k; ciz(); }
+
+  /* --- karta basınca açılan pencere --- */
+  function ac(k) {
+    ic.replaceChildren(); var u = yap('div', 'pencere-ust'), h = yap('h2', '', k ? k.ad : 'Mesaj bırakın'); h.id = 'pencereAd'; u.append(h, dugme('Kapat', 'kapat', function () { pencere.close(); })); ic.appendChild(u);
+    if (k) {
+      [['nedir', k.nedir], ['zaman', k.zaman]].forEach(function (x) { if (x[1]) ic.append(yap('h3', '', YAZI[x[0]]), yap('p', '', x[1])); });
+      if (k.evrak.length) ic.append(yap('h3', '', YAZI.evrak), maddeler('ul', k.evrak)); if (k.adim.length) ic.append(yap('h3', '', YAZI.adim), maddeler('ol', k.adim));
+      var t = yap('div', 'tuslar'); t.append(araTusu()); if (mesajAcik) t.append(dugme(YAZI.mesaj, 'dugme', function () { this.hidden = true; form(k); })); ic.appendChild(t);
+    } else form(null);
+    if (!pencere.open) pencere.showModal(); pencere.scrollTop = 0;
+  }
+  function maddeler(e, l) { var u = yap(e); l.forEach(function (x) { u.appendChild(yap('li', '', x)); }); return u; }
+  pencere.onclick = function (e) { if (e.target === pencere) pencere.close(); };      // dışına basınca kapanır
+
+  /* --- mesaj formu --- */
+  function form(k) {
+    var f = yap('form', 'form'), s = yap('p', 'sonuc'), g = yap('button', 'dugme dolu', 'Gönder'); g.type = 'submit'; f.noValidate = true; s.setAttribute('role', 'status');
+    function alan(yazi, etiket, tip, oto) { var l = yap('label', '', yazi), i = yap(etiket); if (tip) i.type = tip; if (oto) i.autocomplete = oto; l.appendChild(i); f.appendChild(l); return i; }
+    var tel = alan('Telefonunuz', 'input', 'tel', 'tel'), ad = alan('Adınız', 'input', 'text', 'name'), yazi = alan('Ne yapılmasını istiyorsunuz?', 'textarea'); tel.placeholder = '0532 123 45 67'; ad.maxLength = 60; yazi.rows = 3; yazi.maxLength = 500;
+    var o = yap('label', 'onay'), t = yap('input'); t.type = 'checkbox'; o.append(t, yap('span', '', 'Kabul ediyorum')); f.append(yap('p', 'kucuk', KVKK), o, s, g); ic.appendChild(f); tel.focus(); f.scrollIntoView({ block: 'nearest' });
+    f.onsubmit = function (e) {
+      e.preventDefault(); if (g.disabled) return;
+      function dur(y, alan) { s.className = 'sonuc hata'; s.textContent = y; if (alan) alan.focus(); }
+      var no = tel.value.replace(/\D/g, '').replace(/^(90|0)(?=\d{10}$)/, '');
+      if (!/^[2-5]\d{9}$/.test(no)) return dur('Telefon numaranızı 0532 123 45 67 şeklinde yazın.', tel);
+      if (!ad.value.trim()) return dur('Adınızı yazın.', ad); if (yazi.value.trim().length < 5) return dur('Ne istediğinizi kısaca yazın.', yazi);
+      if (!t.checked) return dur('Göndermek için "Kabul ediyorum" kutusunu işaretleyin.', t);
+      g.disabled = true; s.className = 'sonuc'; s.textContent = 'Gönderiliyor...';
+      yolla({ is: 'mesaj', hedef: 'harita', tel: tel.value, ad: ad.value.trim(), yazi: (k ? k.ad + ': ' : '') + yazi.value.trim(), kabul: true }).then(function (c) {
+        if (!c.ok) { g.disabled = false; return dur(c.hata); } var p = yap('p', 'tamam', c.veri.yazi); p.setAttribute('role', 'status'); f.replaceWith(p); p.scrollIntoView({ block: 'nearest' });
+      }).catch(function () { g.disabled = false; dur('Bağlantı kurulamadı. Tekrar deneyin ya da arayın: ' + TELEFON); });
+    };
+  }
+  function yolla(g) { return fetch(KAPI + '?' + IMZA, { method: 'POST', body: JSON.stringify(g) }).then(function (c) { return c.json(); }); }
+
+  /* --- sayım: sayfayı açan ve Ara'ya basan, girişte bir kere sayılır. Yöneticinin cihazı sayılmaz --- */
+  function say(ne) { try { if (location.protocol === 'file:' || localStorage.getItem('em_yon') === '1' || sessionStorage.getItem('hs_' + ne)) return; sessionStorage.setItem('hs_' + ne, '1'); } catch (h) {} yolla({ is: 'mesajSay', ne: ne }).catch(function () {}); }
+
+  /* --- başla --- */
+  var kose = {}; document.querySelectorAll('.parsel').forEach(function (p) { p.onclick = function () { sec(p.dataset.konu); konular.scrollIntoView({ block: 'start' }); }; p.getAttribute('points').split(' ').forEach(function (n) { kose[n] = 1; }); });
+  $('noktalar').innerHTML = Object.keys(kose).map(function (n) { n = n.split(','); return '<circle class="nokta" cx="' + n[0] + '" cy="' + n[1] + '" r="5"/>'; }).join('');
+  ara.oninput = ciz; $('genelMesaj').onclick = $('seritMesaj').onclick = function () { ac(null); };
+  document.querySelectorAll('[data-ara]').forEach(function (a) { a.onclick = function () { say('ara'); }; });
+  try { var eski = JSON.parse(localStorage.getItem('em_harita')); if (eski && eski.kartlar) al(eski); } catch (h) {}      // son görülen kartlar hemen çıkar, arkadan tazelenir
+  oku(); say('acan');
+})();
+</script>
+</body>
+</html>
