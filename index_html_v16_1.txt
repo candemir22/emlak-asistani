@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- EMLAKMENKUL - index.html - v16.1 (01.01.2027)
+     NE ISE YARAR : tanitim yazisi (Google ve yapay zeka okur) + siteyi acan satir + en ustteki turuncu serit
+     v12 : "kurulum asamasinda, henuz ilan kabul etmiyoruz" seridi; yazilar mal sahiplerine gore yenilendi
+     v12.1 : "Sık sorulanlar" karti (yapay zekalar siteyi tanisin diye)
+     v15 : butun dosyalar tek numarada (V15 kilit). Sayfa yazilari v12.1 ile ayni
+     v16 : sayfa ayni, sadece numara (butun dosyalar V16)
+     v16.1: yeni simge (favicon.svg) ve yeni paylasim resmi (paylas.png); tarayici eskisini gostermesin diye ?v=16
+     SERIDI KALDIRMAK ICIN : "SERIT BASI" ile "SERIT SONU" arasini sil (iki yerde var) -->
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emlakmenkul | Sakarya Emlak İlan Sitesi, Kurulum Aşamasında</title>
+  <meta name="description" content="Emlakmenkul, Sakarya merkezli yeni bir emlak ilan sitesidir. Şu anda kurulum aşamasındadır. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://emlakmenkul.com/">
+  <link rel="icon" href="/favicon.svg?v=16" type="image/svg+xml">
+
+  <!-- WhatsApp, Facebook gibi yerlerde link paylasilinca cikan resim ve yazi -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Emlakmenkul">
+  <meta property="og:title" content="Emlakmenkul | Sakarya Emlak İlan Sitesi, Kurulum Aşamasında">
+  <meta property="og:description" content="Emlakmenkul, Sakarya merkezli yeni bir emlak ilan sitesidir. Şu anda kurulum aşamasındadır. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.">
+  <meta property="og:url" content="https://emlakmenkul.com/">
+  <meta property="og:image" content="https://emlakmenkul.com/paylas.png?v=16">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Yapay Zeka ve Google için Yapılandırılmış Veri (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://emlakmenkul.com/#site",
+      "name": "Emlakmenkul",
+      "alternateName": "emlakmenkul.com",
+      "url": "https://emlakmenkul.com/",
+      "description": "Emlakmenkul, Sakarya merkezli yeni bir emlak ilan sitesidir. Şu anda kurulum aşamasındadır. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.",
+      "inLanguage": "tr"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://emlakmenkul.com/#hizmet",
+      "name": "Emlak ilan sitesi (kurulum aşamasında)",
+      "serviceType": "Emlak ilan sitesi",
+      "description": "Emlakmenkul, Sakarya merkezli yeni bir emlak ilan sitesidir. Şu anda kurulum aşamasındadır. EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca ilan yayınlamaya başlayacaktır.",
+      "url": "https://emlakmenkul.com/",
+      "areaServed": "Sakarya, Türkiye",
+      "provider": { "@type": "Person", "name": "Sait Candemir", "telephone": "+905398452614" }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --koyu: #12382f;
+      --ana: #1d5c4d;
+      --vurgu: #c8402a;
+      --zemin: #f3f6f4;
+      --kagit: #ffffff;
+      --yazi: #1b2a26;
+      --soluk: #5b6d67;
+      --cizgi: #d3ddd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--zemin);
+      color: var(--yazi);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--koyu);
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 4px solid #e8a33d;
+    }
+    header h1 { margin: 0; font-size: 1.7rem; letter-spacing: 0.3px; }
+    header p { margin: 8px 0 0; font-size: 0.95rem; color: #dbe7e2; }
+    .hero {
+      background: var(--ana);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .hero h2 { margin: 0 0 10px; font-size: 1.4rem; }
+    .hero p { max-width: 680px; margin: 0 auto 24px; color: #e6f2ed; font-size: 1rem; }
+    .btn-call {
+      display: inline-block;
+      background: #fff;
+      color: var(--koyu);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .container { max-width: 960px; margin: 28px auto; padding: 0 16px; }
+    .card {
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(18,56,47,0.05);
+    }
+    .card h3 { margin: 0 0 14px; color: var(--koyu); font-size: 1.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      background: #f4f8f6;
+      border: 1px solid var(--cizgi);
+      border-left: 4px solid var(--ana);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .stat strong { display: block; color: var(--koyu); font-size: 1.15rem; margin-bottom: 4px; }
+    .stat span { font-size: 0.9rem; color: var(--soluk); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--cizgi); }
+    th { color: var(--koyu); background: #f4f8f6; }
+    .note {
+      font-size: 0.88rem;
+      color: var(--soluk);
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8faf9;
+      border-radius: 8px;
+      border-left: 3px solid #e8a33d;
+    }
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--soluk);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--cizgi);
+      margin-top: 24px;
+    }
+  </style>
+
+  <!-- SERIT BASI (1) -->
+  <style>
+    :root { --serit: 46px; }
+    #adaSerit { position: fixed; top: 0; left: 0; right: 0; height: var(--serit); z-index: 2147483100; display: flex; align-items: center; justify-content: center;
+      padding: 0 14px; background: #e8a33d; color: #12382f; border-bottom: 2px solid #111; font: 700 18px/1.3 "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+    body { padding-top: var(--serit); }
+    #ada { top: var(--serit) !important; }
+    @media (max-width: 720px) { :root { --serit: 62px; } #adaSerit { font-size: 16px; } #adaSerit span { display: block; } }
+  </style>
+  <!-- SERIT SONU (1) -->
+</head>
+<body>
+
+<!-- SERIT BASI (2) -->
+<div id="adaSerit" role="status"><div><span>Sitemiz kurulum aşamasındadır.</span> <span>Henüz ilan kabul etmiyoruz.</span></div></div>
+<!-- SERIT SONU (2) -->
+
+<header>
+  <h1>Emlakmenkul: Sakarya emlak ilan sitesi</h1>
+  <p>Kurulum aşamasındayız, henüz ilan kabul etmiyoruz.</p>
+</header>
+
+<main>
+<section class="hero">
+  <h2>Yakında hizmetinizdeyiz</h2>
+  <p>Mal sahiplerinin ve gayrimenkul danışmanlarının ilanlarını kurallara uygun şekilde yayınlayan, sesli asistanı olan bir site hazırlıyoruz.</p>
+  <a class="btn-call" href="tel:+905398452614">0539 845 26 14</a>
+</section>
+
+<div class="container">
+  <div id="adaTanitim">
+  <p>Emlakmenkul (emlakmenkul.com), Sakarya merkezli yeni bir emlak ilan sitesidir. Site açıktır ve kurulum aşamasındadır. Güvenli ilan için çalışmalarımız devam ediyor, bu yüzden henüz ilan kabul etmiyoruz.</p>
+  <div class="card">
+    <h3>Site tamamlandığında ne sunmayı planlıyoruz?</h3>
+    <div class="grid">
+      <div class="stat">
+        <strong>Mal sahiplerine</strong>
+        <span>Kendi evinizin ve arsanızın ilanını kendiniz yayınlayabileceksiniz.</span>
+      </div>
+      <div class="stat">
+        <strong>Gayrimenkul danışmanlarına</strong>
+        <span>Yetki belgeli danışmanlar, mal sahibinden izin aldıkları ilanları yayınlayabilecek.</span>
+      </div>
+      <div class="stat">
+        <strong>Ziyaretçilere</strong>
+        <span>Aradığınız evi ya da arsayı sesli asistana sorup bulabileceksiniz.</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Güvenli ilan için hazırlanıyoruz</h3>
+    <p>Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi'ne (EİDS) bağlanmak için hazırlık yapıyoruz. Bağlantı tamamlanmadan ilan yayınlamayacağız.</p>
+    <div class="note">Emlakmenkul alım, satım ve kiralamaya aracılık etmez. Bilgi için Sait Candemir: <a href="tel:+905398452614" style="color:var(--ana);font-weight:700;white-space:nowrap">0539 845 26 14</a></div>
+  </div>
+  <div class="card">
+    <h3>Sık sorulanlar</h3>
+    <p><strong>Emlakmenkul nedir?</strong><br>Mal sahiplerinin ve yetki belgeli gayrimenkul danışmanlarının ilan verebilmesi için hazırlanan, sesli asistanı olan bir emlak ilan sitesidir.</p>
+    <p><strong>Neden henüz ilan yok?</strong><br>İlanların doğrulanmış olmasını istiyoruz. EİDS bağlantısı ve güvenlik çalışmaları tamamlanmadan ilan yayınlamıyoruz.</p>
+    <p><strong>Ne zaman ilan yayınlanacak?</strong><br>EİDS bağlantısı ve güvenlik çalışmaları tamamlanınca. Tarih belli olunca bu sayfada duyuracağız.</p>
+    <p><strong>Emlakmenkul emlakçı mı, borsa şirketi mi?</strong><br>İkisi de değildir. Alım, satım ve kiralamaya aracılık etmez, hisse senedi ya da menkul değer hizmeti vermez.</p>
+  </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <strong>Emlakmenkul</strong><br>
+  Sait Candemir, <a href="tel:+905398452614" style="color:var(--ana); text-decoration:none; font-weight:600;">0539 845 26 14</a>
+</footer>
+
+<div id="adaBekle" role="status" style="position:fixed;left:0;right:0;bottom:0;background:#e8a33d;color:#12382f;text-align:center;padding:10px;font-weight:700">Site yükleniyor...</div>
+<script>new Function(new TextDecoder().decode(Uint8Array.from(atob("KGZ1bmN0aW9uIChrYXBpKSB7CiAgdmFyIGJlbiA9IGRvY3VtZW50LmN1cnJlbnRTY3JpcHQ7IGlmIChiZW4pIGJlbi5yZW1vdmUoKTsKICB2YXIgcyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NjcmlwdCcpLCBoID0gbG9jYXRpb24uaG9zdG5hbWUsIHlvbCA9IG51bGw7CiAgdHJ5IHsgeW9sID0gc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbSgnYWRhX3lvbCcpOyB9IGNhdGNoIChlKSB7fQogIGlmICgvXih3d3dcLik/ZW1sYWttZW5rdWxcLmNvbSQvLnRlc3QoaCkpIGggPSB5b2wgPyAnZW1sYWttZW5rdWwuY29tJyA6ICdhZGEuZW1sYWttZW5rdWwuY29tJzsKICBzLnNyYyA9IGthcGkgKyAnP3c9ZWtyYW4meT0nICsgZW5jb2RlVVJJQ29tcG9uZW50KGgpICsgJyZpPScgKyBoLmxlbmd0aCAqIDExOwogIHMub25sb2FkID0gZnVuY3Rpb24gKCkgeyBzLnJlbW92ZSgpOyB0cnkgeyBpZiAod2luZG93LmFkYUthbGthbikgeyBpZiAoIXlvbCkgc2Vzc2lvblN0b3JhZ2UucmVtb3ZlSXRlbSgnYWRhX3lvbCcpOyB9IGVsc2UgaWYgKCF5b2wpIHNlc3Npb25TdG9yYWdlLnNldEl0ZW0oJ2FkYV95b2wnLCAnMScpOyB9IGNhdGNoIChlKSB7fSB9OwogIHMub25lcnJvciA9IGZ1bmN0aW9uICgpIHsKICAgIHMucmVtb3ZlKCk7CiAgICB2YXIgYiA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdhZGFCZWtsZScpOyBpZiAoYikgYi50ZXh0Q29udGVudCA9ICdTaXRlIMWfdSBhbiBhw6fEsWxhbWFkxLEsIHNheWZhecSxIHllbmlsZXlpbi4nOwogIH07CiAgZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChzKTsKfSkoImh0dHBzOi8vc2NyaXB0Lmdvb2dsZS5jb20vbWFjcm9zL3MvQUtmeWNieWhVcmlfQ2lfWElxdjVoakhEUFA3OUF1dHhDaGxVVkN6ZGVPSXptTkhod1laZGVDRUJObS0zX1RCblN5Y25oNzB4NWcvZXhlYyIpOw=="),function(c){return c.charCodeAt(0)})))()</script>
+
+</body>
+</html>
